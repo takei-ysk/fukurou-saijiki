@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff6e8">
+<title>ふくろう歳時記</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="歳時記">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6e8;--card:#ffffff;--ink:#3b3029;--sub:#7a6a5c;--line:#f0dcc0;--acc:#b4533a;--accd:#8c3e2a;--accs:#fbeee6;--navy:#2e4a6b;--navys:#e3ebf3;--green:#3c6343;--greens:#e6efe4;--night:#2e3a5c;--gold:#f6e7b4;--peach:#ffe2d6}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",system-ui,sans-serif;font-weight:500;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4{margin:0;font-weight:900;line-height:1.35}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+main{padding:calc(12px + env(safe-area-inset-top)) 0 calc(96px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px}
+.top .d{font-size:13.5px;font-weight:700}.top .s{font-size:12px;color:var(--sub)}
+.seg{display:flex;background:#f3e3c9;border-radius:999px;padding:3px;flex:none}
+.seg button{border:0;border-radius:999px;background:transparent;font-size:12.5px;font-weight:700;padding:6px 12px;min-height:34px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.ib{width:40px;height:40px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;flex:none}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.owl{margin-top:12px;background:var(--navys);border-radius:28px;padding:14px;display:flex;gap:10px;align-items:flex-start}
+.owl svg{flex:none}
+.bubble{flex:1;background:#fff;border-radius:18px;padding:11px 14px}
+.bubble small{display:block;font-size:12px;color:#5b6f86;font-weight:700}
+.bubble p{margin:3px 0 0;font-size:14.5px;line-height:1.75}
+.card{background:var(--card);border-radius:22px;padding:14px 16px;border:2px solid var(--line);margin-top:12px}
+.lab{font-size:12px;color:var(--acc);font-weight:700}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:20px 2px 8px}
+.sec h2{font-size:19px}.sec span{font-size:12px;color:var(--sub)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:#fff;border-radius:22px;padding:10px;border:2px solid var(--line);display:flex;flex-direction:column;gap:3px;text-align:left;width:100%;cursor:pointer}
+.tile .ph{height:92px;border-radius:14px;overflow:hidden;display:grid;place-items:center;position:relative}
+.tile .ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.tile b{font-size:16.5px;font-weight:900;line-height:1.35;margin-top:2px}
+.tile p{margin:0;font-size:12.5px;line-height:1.6;color:#5a4d42}
+.tile.night{background:var(--night);border-color:var(--night);color:#fff}.tile.night p{color:#e3e6f2}.tile.night .lab{color:var(--gold)}
+.hk{font-size:11.5px;background:var(--accs);color:var(--accd);border-radius:8px;padding:2px 8px;align-self:flex-start;font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:4px;background:#fff;border:0;border-radius:999px;padding:6px 12px;font-size:13px;min-height:36px;font-weight:700}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.hscroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.hscroll::-webkit-scrollbar{display:none}.hscroll .chip{flex:none;white-space:nowrap}
+.row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f3e6d3}.row:last-child{border-bottom:0}
+.tag{flex:none;border-radius:8px;padding:2px 8px;font-size:11.5px;font-weight:700}
+.t-koyomi{background:var(--navys);color:var(--navy)}.t-kotoba{background:var(--accs);color:var(--accd)}.t-iki{background:var(--greens);color:var(--green)}
+.list{background:#fff;border-radius:20px;padding:2px 14px}
+.li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #f3e6d3;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;cursor:pointer}
+.li:last-child{border-bottom:0}.li .th{width:60px;height:60px;border-radius:12px;flex:none;overflow:hidden;position:relative;display:grid;place-items:center}.li .th img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.li b{display:block;font-size:15px;font-weight:900}.li small{display:block;font-size:12px;color:var(--sub);line-height:1.5}
+.cd{background:var(--peach);border-radius:22px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;border:0;width:100%;text-align:left}
+.cd small{display:block;font-size:12px;color:var(--accd)}.cd b{display:block;font-size:16px;font-weight:900}
+.btn{border:0;border-radius:16px;min-height:48px;padding:10px 16px;font-weight:900;font-size:14.5px;background:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--acc);color:#fff}.btn.sm{min-height:38px;padding:6px 12px;font-size:13px;border-radius:12px}
+.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:12px}
+.note{font-size:12px;color:var(--sub);line-height:1.7}
+.empty{text-align:center;color:var(--sub);padding:24px 8px;font-size:14px}
+.wx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+.wx div{display:flex;gap:8px;align-items:center}.wx b{font-size:16px;font-weight:900}.wx small{display:block;font-size:11.5px;color:var(--sub)}
+.hot{color:var(--acc)}.cold{color:var(--navy)}
+.warn{margin-top:10px;background:var(--navys);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.6;color:var(--navy);font-weight:700}
+/* tab bar */
+nav.tb{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 12px rgba(59,48,41,.06)}
+nav.tb div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav.tb button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0 6px;font-size:11.5px;font-weight:700;color:var(--sub);min-height:56px}
+nav.tb button[aria-current=page]{color:var(--acc)}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}
+.ov.open{display:block}
+.oh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:rgba(255,246,232,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.ob{max-width:560px;margin:0 auto;padding:4px 16px calc(40px + env(safe-area-inset-bottom))}
+.hero{height:220px;border-radius:28px;overflow:hidden;position:relative;display:grid;place-items:center}
+.hero img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.credit{font-size:11px;color:var(--sub);margin-top:4px;text-align:right;line-height:1.5;word-break:break-all}
+.ttl{text-align:center;margin-top:12px}.ttl small{display:block;font-size:12.5px;color:var(--acc);font-weight:700}.ttl h1{font-size:32px}.ttl span{font-size:13px;color:var(--sub)}
+.hkbox{margin-top:14px;background:var(--accs);border-radius:24px;padding:14px 16px}
+.hkbox .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.hkbox .pills span{background:#fff;border-radius:999px;padding:5px 14px;font-size:16px;font-weight:900;color:var(--accd)}
+ul.pt{margin:6px 0 0;padding-left:1.2em;font-size:15px;line-height:1.85}
+details.fold{background:#fff;border-radius:18px;margin-top:10px;padding:0 16px}
+details.fold summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:52px;font-weight:900;font-size:15px;cursor:pointer}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::after{content:"ひらく";font-size:12.5px;color:var(--acc)}details.fold[open] summary::after{content:"とじる"}
+details.fold .in{padding:0 0 14px;font-size:14.5px;line-height:1.85}details.fold .in p{margin:0 0 8px}
+.field{display:flex;flex-direction:column;gap:4px;margin-top:10px}.field label{font-size:13px;font-weight:700}
+.field input,.field select,.field textarea{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:16px;min-height:46px}
+.stars button{border:0;background:none;font-size:26px;color:#e3cfae;padding:0 2px;min-height:44px}.stars button[aria-pressed=true]{color:#e0a33b}
+.door{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px}
+.door h1{font-size:40px;margin:8px 0 2px;letter-spacing:.06em}
+.ring svg{display:block;margin:0 auto}
+.badge{display:inline-flex;flex-direction:column;align-items:center;gap:2px;width:84px;font-size:11.5px;font-weight:700;text-align:center;line-height:1.4}
+.badge i{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:22px;font-weight:900;background:#f3e3c9;color:#b9a68a}
+.badge.on i{background:var(--acc);color:#fff}
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mg .m{background:#fff;border-radius:14px;overflow:hidden;border:0;padding:0;text-align:left}
+.mg .m .p{height:84px;position:relative;display:grid;place-items:center}.mg .m .p img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.mg .m div.t{padding:6px 8px;font-size:12.5px;font-weight:900;line-height:1.4}.mg .m small{display:block;font-size:11px;color:var(--sub);font-weight:500}
+.prog{height:8px;border-radius:4px;background:#f3e3c9;overflow:hidden}.prog i{display:block;height:100%;background:var(--acc)}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}#toast.on{opacity:1}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.ov.open{animation:up .22s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(16px);opacity:.4}}}
+</style>
+</head>
+<body>
+<main id="app"><div class="empty" style="padding-top:35vh">ふくろう先生が暦をめくっています…</div></main>
+<nav class="tb" aria-label="メニュー"><div id="tabs">
+<button data-v="home"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>きょう</button>
+<button data-v="koyomi"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg>こよみ</button>
+<button data-v="sake"><svg class="i" viewBox="0 0 24 24"><path d="M7 3h10l-1 18H8z"/><path d="M7.5 9h9"/></svg>おさけ</button>
+<button data-v="trip"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>おでかけ</button>
+<button data-v="zukan"><svg class="i" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg>ずかん</button>
+</div></nav>
+<section class="ov" id="ov" role="dialog" aria-modal="true" aria-label="くわしく"><div class="oh"><button class="ib" data-x="close" aria-label="もどる"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><span id="ovt" style="font-weight:900;font-size:15px"></span><span style="width:40px"></span></div><div class="ob" id="ovb"></div></section>
+<section class="ov" id="door" role="dialog" aria-modal="true" aria-label="新しい候"></section>
+<input type="file" id="filein" accept="image/*" hidden>
+<input type="file" id="jsonin" accept="application/json,.json" hidden>
+<div id="toast" role="status"></div>
+<script>
+{
+/* ========== 基本 ========== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='fk-state',VER=1;
+const WD='日月火水木金土';
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const md=d=>`${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const diffD=(a,b)=>Math.round((pd(ymd(b))-pd(ymd(a)))/864e5);
+const jd=s=>{const d=pd(s);return `${d.getMonth()+1}月${d.getDate()}日`};
+const jdw=s=>{const d=pd(s);return `${d.getMonth()+1}月${d.getDate()}日(${WD[d.getDay()]})`};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2000)}
+
+let D={},view='home',scope='local',st=defState(),openStack=[];
+function defState(){return {v:VER,region:'宮崎県',met:{},drinks:[],wish:[],cands:[],birthdays:[],seen:{},tree:{name:'',photos:[]},trip:null,
+ cfg:{topics:{flower:1,food:1,sky:1,history:1,drink:1,event:1},rain:50,hot:33,cold:0,drop:5,fav:['焼酎','ウイスキー']},lastBackup:''}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');const b=defState();st={...b,...d,cfg:{...b.cfg,...(d.cfg||{}),topics:{...b.cfg.topics,...((d.cfg||{}).topics||{})}},tree:{...b.tree,...(d.tree||{})}}}catch(_){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){toast('保存できませんでした(容量がいっぱいかもしれません)')}}
+try{const v=localStorage.getItem('fk-view');if(['home','koyomi','sake','trip','zukan'].includes(v))view=v}catch(_){}
+
+/* ========== 写真(端末内 IndexedDB) ========== */
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('fk-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function putPhoto(id,blob){const db=await idb();return new Promise((res,rej)=>{const t=db.transaction('p','readwrite');t.objectStore('p').put(blob,id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+async function getPhoto(id){const db=await idb();return new Promise(res=>{const r=db.transaction('p').objectStore('p').get(id);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}
+const urlCache={};
+async function photoURL(id){if(!id)return '';if(urlCache[id])return urlCache[id];const b=await getPhoto(id);if(!b)return '';return urlCache[id]=URL.createObjectURL(b)}
+function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const m=1200,s=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.82)};img.onerror=rej;img.src=URL.createObjectURL(file)})}
+let pickCb=null;function pickPhoto(cb){pickCb=cb;$('#filein').value='';$('#filein').click()}
+$('#filein').addEventListener('change',async e=>{const f=e.target.files[0];if(!f||!pickCb)return;try{const b=await shrink(f);const id='p'+uid();await putPhoto(id,b);pickCb(id)}catch(_){toast('写真を読み込めませんでした')}});
+async function hydratePhotos(root){for(const el of (root||document).querySelectorAll('[data-pid]')){const u=await photoURL(el.dataset.pid);if(u&&!el.querySelector('img')){const i=document.createElement('img');i.src=u;i.alt='';el.appendChild(i)}}}
+
+/* ========== 写真(Wikimedia Commons) ========== */
+let wmc={};try{wmc=JSON.parse(localStorage.getItem('fk-wm')||'{}')}catch(_){}
+const strip=h=>String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+async function commons(q){if(!q)return null;if(wmc[q]!==undefined)return wmc[q];
+ try{const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=3&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=800&gsrsearch='+encodeURIComponent('filetype:bitmap '+q);
+  const j=await (await fetch(u)).json();const ps=Object.values(j.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0));const p=ps.find(x=>x.imageinfo?.[0]?.thumburl);
+  const r=p?{src:p.imageinfo[0].thumburl,page:p.imageinfo[0].descriptionurl,artist:strip(p.imageinfo[0].extmetadata?.Artist?.value).slice(0,80),lic:strip(p.imageinfo[0].extmetadata?.LicenseShortName?.value)}:null;
+  wmc[q]=r;try{localStorage.setItem('fk-wm',JSON.stringify(wmc))}catch(_){}return r}catch(_){return null}}
+async function hydrateCommons(root){for(const el of (root||document).querySelectorAll('[data-q]')){const r=await commons(el.dataset.q);if(r&&!el.querySelector('img')){const i=document.createElement('img');i.src=r.src;i.alt='';i.loading='lazy';i.onerror=()=>i.remove();el.appendChild(i);const c=el.parentElement.querySelector('.credit[data-for="'+CSS.escape(el.dataset.q)+'"]');if(c)c.innerHTML=`写真:${esc(r.artist||'作者不明')} / ${esc(r.lic||'')} ・ <a href="${esc(r.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>`}}}
+
+/* ========== イラスト ========== */
+const OWL=(w=92)=>`<svg width="${w}" height="${Math.round(w*1.13)}" viewBox="0 0 92 104" role="img" aria-label="フクロウ先生"><ellipse cx="46" cy="64" rx="34" ry="36" fill="#9a7552"/><ellipse cx="46" cy="72" rx="22" ry="24" fill="#efdcc0"/><path d="M14 38 L22 18 L32 32 Z M78 38 L70 18 L60 32 Z" fill="#7d5a40"/><circle cx="33" cy="46" r="13" fill="#fff"/><circle cx="59" cy="46" r="13" fill="#fff"/><circle cx="33" cy="47" r="6" fill="#2b201a"/><circle cx="59" cy="47" r="6" fill="#2b201a"/><circle cx="33" cy="46" r="15" fill="none" stroke="#3b3029" stroke-width="2.5"/><circle cx="59" cy="46" r="15" fill="none" stroke="#3b3029" stroke-width="2.5"/><path d="M48 46 H44" stroke="#3b3029" stroke-width="2.5"/><path d="M42 56 L46 63 L50 56 Z" fill="#e0a33b"/><path d="M28 74 q4 3 8 0 M40 80 q4 3 8 0 M52 74 q4 3 8 0" stroke="#c8a983" stroke-width="2" fill="none"/><rect x="20" y="10" width="52" height="7" rx="2" fill="#3b3029"/><rect x="34" y="4" width="24" height="8" rx="2" fill="#3b3029"/></svg>`;
+const ICON={
+ flower:`<svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true"><g fill="#f4b6b6"><circle cx="28" cy="16" r="8"/><circle cx="39" cy="24" r="8"/><circle cx="35" cy="37" r="8"/><circle cx="21" cy="37" r="8"/><circle cx="17" cy="24" r="8"/></g><circle cx="28" cy="28" r="6" fill="#f2c230"/></svg>`,
+ food:`<svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 28 C16 14 36 14 44 28 C36 42 16 42 6 28 Z" fill="#6f8da3"/><path d="M44 28 L54 18 L54 38 Z" fill="#6f8da3"/><circle cx="16" cy="26" r="2.5" fill="#2b201a"/></svg>`,
+ sky:`<svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true"><path d="M8 10 L40 36" stroke="#f6e7b4" stroke-width="2" stroke-linecap="round"/><circle cx="42" cy="38" r="4" fill="#f6e7b4"/><circle cx="14" cy="40" r="1.8" fill="#fff"/><circle cx="46" cy="12" r="1.5" fill="#fff"/><circle cx="26" cy="48" r="1.2" fill="#fff"/></svg>`,
+ history:`<svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 40 H50 V44 H6 Z" fill="#8b6b4a"/><path d="M16 40 V20 L28 12 L40 20 V40" fill="#c9a26b"/><path d="M24 40 V30 H32 V40" fill="#6f5136"/></svg>`,
+ drink:`<svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true"><path d="M16 22 H40 L37 48 H19 Z" fill="#e8d6b8"/><path d="M22 18 C20 12 26 10 24 4 M30 18 C28 12 34 10 32 4" stroke="#b9a68a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+ event:`<svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true"><rect x="12" y="20" width="32" height="22" rx="4" fill="#f2c4b0"/><path d="M20 20 V14 M36 20 V14" stroke="#b4533a" stroke-width="3" stroke-linecap="round"/><path d="M18 30 H38 M18 35 H32" stroke="#b4533a" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+ place:`<svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true"><path d="M8 44 L22 22 L30 32 L36 24 L48 44 Z" fill="#9cc7a4"/><circle cx="40" cy="14" r="5" fill="#f2c230"/></svg>`
+};
+const BG={flower:'#fbe9ea',food:'#e3ebf3',sky:'#22294a',history:'#f1e6d6',drink:'#f5ead9',event:'#fbe9e2',place:'#e6efe4'};
+function moonSVG(age,size=56){const f=((age%29.53)+29.53)%29.53/29.53;const r=size/2-3,c=size/2;const lit='#f6e7b4',dark='#3a4166';
+ const k=Math.cos(f*2*Math.PI);const rx=Math.abs(k)*r;const waxing=f<.5;
+ const sweepOuter=waxing?1:0;const term=k>0?(waxing?0:1):(waxing?1:0);
+ return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="${dark}"/><path d="M${c} ${c-r} A${r} ${r} 0 0 ${sweepOuter} ${c} ${c+r} A${rx.toFixed(2)} ${r} 0 0 ${term} ${c} ${c-r} Z" fill="${lit}"/></svg>`}
+function wxIcon(code,s=40){const sun=`<circle cx="20" cy="20" r="8" fill="#f2c230"/><path d="M20 5v4M20 31v4M5 20h4M31 20h4M9.4 9.4l2.8 2.8M27.8 27.8l2.8 2.8M9.4 30.6l2.8-2.8M27.8 12.2l2.8-2.8" stroke="#f2c230" stroke-width="2.4" stroke-linecap="round"/>`;
+ const cloud=`<path d="M11 29a7 7 0 0 1 1-14 9 9 0 0 1 17 3 5.5 5.5 0 0 1 0 11z" fill="#b8c4d0"/>`;
+ const rain=`<path d="M14 33l-1 4M21 33l-1 4M28 33l-1 4" stroke="#5b8fc7" stroke-width="2.5" stroke-linecap="round"/>`;
+ const snow=`<circle cx="14" cy="35" r="1.8" fill="#8fb3d9"/><circle cx="21" cy="37" r="1.8" fill="#8fb3d9"/><circle cx="28" cy="35" r="1.8" fill="#8fb3d9"/>`;
+ let g=code<=1?sun:code<=3?`<g transform="translate(6 -4) scale(.7)">${sun}</g>`+cloud:code<=48?cloud:(code>=71&&code<=77)||code===85||code===86?cloud+snow:cloud+rain;
+ return `<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true">${g}</svg>`}
+const wxName=c=>c===0?'快晴':c<=2?'晴れ':c===3?'くもり':c<=48?'霧':c<=57?'霧雨':c<=67?'雨':c<=77?'雪':c<=82?'にわか雨':c<=86?'にわか雪':'雷雨';
+
+/* ========== 暦の計算 ========== */
+let KOU=[],MOON=[],LUNAR=[];
+function kouAt(d){const s=ymd(d);let r=null,i=0;for(;i<KOU.length;i++){if(KOU[i].date<=s)r=i;else break}return r===null?null:{...KOU[r],idx:r,next:KOU[r+1]}}
+function sekkiAt(d){const s=ymd(d);let r=null;for(const k of KOU){if(k.date>s)break;if(k.sekki)r=k}return r}
+function kouData(no){return D.kou.find(k=>k.no===no)}
+function lunarAt(d){const s=ymd(d);let r=null;for(const m of LUNAR){if(m.start<=s)r=m;else break}if(!r)return null;return {month:r.month,leap:!!r.leap,day:diffD(pd(r.start),d)+1}}
+const LUNAR_NAME=['','睦月','如月','弥生','卯月','皐月','水無月','文月','葉月','長月','神無月','霜月','師走'];
+function moonAge(d){const t=new Date(d);t.setHours(12,0,0,0);let last=null;for(const m of MOON){if(m.type!=='new')continue;const nm=new Date(m.date+'T'+m.time+':00+09:00');if(nm<=t)last=nm;else break}return last?(t-last)/864e5:0}
+function moonName(day){return ({1:'新月(朔)',2:'既朔',3:'三日月',7:'上弦の月',8:'上弦の月',13:'十三夜',15:'十五夜(望月)',16:'十六夜(いざよい)',17:'立待月',18:'居待月',19:'寝待月',20:'更待月',22:'下弦の月',23:'下弦の月',26:'有明の月',27:'有明の月',28:'有明の月',29:'有明の月',30:'晦日月'})[day]||(day<15?'宵の月':'有明の月')}
+function zassetsuOn(s){return (D.cal.zassetsu||[]).filter(z=>z.date===s)}
+function eventsOn(d){const s=ymd(d),out=[];const k=KOU.find(x=>x.date===s&&x.sekki);if(k)out.push({name:k.sekki,one:`二十四節気の「${k.sekki}」。`+(sekkiNote[k.sekki]||''),kind:'暦'});
+ for(const z of zassetsuOn(s))out.push({name:z.name,one:'雑節のひとつ。'+(zNote[z.name.replace(/(春|夏|秋|冬)の/,'').replace(/入り|明け/,'')]||''),kind:'雑節'});
+ for(const e of (D.days.events[md(d)]||[]))out.push({...e,kind:'行事'});
+ const lu=lunarAt(d);if(lu&&!lu.leap&&lu.month===8&&lu.day===15)out.push({name:'十五夜(中秋の名月)',one:'旧暦8月15日の月を愛でる。団子と芒を供える。',kind:'行事'});
+ if(lu&&!lu.leap&&lu.month===9&&lu.day===13)out.push({name:'十三夜',one:'旧暦9月13日の月見。十五夜とあわせて見るのがよいとされた。',kind:'行事'});
+ return out}
+const sekkiNote={'立春':'暦の上での春の始まり。','春分':'昼と夜の長さがほぼ同じになる。','立夏':'暦の上での夏の始まり。','夏至':'一年で最も昼が長い。','立秋':'暦の上での秋の始まり。','秋分':'昼と夜の長さがほぼ同じになる。','立冬':'暦の上での冬の始まり。','冬至':'一年で最も昼が短い。ゆず湯とかぼちゃ。','大寒':'一年で最も寒い頃。','小寒':'寒の入り。寒中見舞いはこの日から。'};
+const zNote={'節分':'立春の前日。豆まきで鬼を払う。','彼岸':'春分・秋分を中日とする7日間。墓参りをする。','八十八夜':'立春から88日目。茶摘みの季節。','入梅':'暦の上での梅雨入り。','半夏生':'田植えを終える目安。関西ではタコを食べる習わしも。','二百十日':'台風が来やすい日として警戒された。','二百二十日':'二百十日と並ぶ厄日。','土用':'立春・立夏・立秋・立冬の前の約18日間。'};
+function upcoming(from,days){const out=[];for(let i=1;i<=days;i++){const d=addD(from,i);for(const e of eventsOn(d))out.push({...e,date:ymd(d),in:i})}for(const s of D.sky.events){const n=diffD(from,pd(s.date));if(n>=1&&n<=days)out.push({...s,kind:'星',date:s.date,in:n})}return out.sort((a,b)=>a.in-b.in)}
+
+/* ========== 地域・天気 ========== */
+const pref=n=>D.prefs.find(p=>p.name===n)||D.prefs.find(p=>p.name==='東京都');
+function activeRegion(){const t=st.trip;const now=ymd(new Date());if(t&&t.from<=now&&now<=t.to)return t.pref;return st.region}
+let wx={};
+async function weather(p){const key='fk-wx-'+p.name;try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<3600e3)return c.d}catch(_){}
+ try{const u=`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=7`;const j=await (await fetch(u)).json();if(!j.daily)throw 0;localStorage.setItem(key,JSON.stringify({t:Date.now(),d:j.daily}));return j.daily}catch(_){return null}}
+function wxAdvice(w){if(!w)return '';const t=1;const rp=w.precipitation_probability_max[t],mx=w.temperature_2m_max[t],mn=w.temperature_2m_min[t],dmx=mx-w.temperature_2m_max[0];const c=st.cfg,msg=[];
+ if(rp>=c.rain)msg.push(`あしたは降水確率${rp}%。傘を忘れずにな`);if(mx>=c.hot)msg.push(`あしたは${Math.round(mx)}℃まで上がる。水分をしっかりとるんじゃぞ`);if(mn<=c.cold)msg.push(`あしたの朝は${Math.round(mn)}℃まで冷え込む。暖かくしてな`);else if(dmx<=-c.drop)msg.push(`あしたは今日より${Math.round(-dmx)}℃も寒くなる。上着を一枚多めにな`);
+ if(!msg.length)msg.push(mx<12?'冷える夜はお湯割り日和じゃ':mx>27?'暑い日はソーダ割りやハイボールがうまいのう':'過ごしやすい空模様じゃな');return msg.join('。')+'。'}
+
+/* ========== 今日の6つ ========== */
+function todayItems(d){const k=kouAt(d),kd=kouData(k.no),m=d.getMonth()+1,items=[];
+ const fl=kd.flower;items.push({cat:'flower',lab:'はな',name:fl.name,yomi:fl.yomi,one:fl.one,hk:fl.hanakotoba,q:fl.q,data:fl,id:'flower:'+fl.name});
+ if(kd.food)items.push({cat:'food',lab:'しゅんの たべもの',name:kd.food.name,yomi:kd.food.yomi,one:kd.food.one[0],q:kd.food.q,data:kd.food,id:'food:'+kd.food.name});
+ else items.push({cat:'food',lab:'しゅんの たべもの',name:'準備中',one:'この候の旬は、ふくろう先生が書いておる途中じゃ。',id:'',empty:1});
+ const sky=D.sky.events.find(s=>s.date===ymd(d))||D.sky.events.find(s=>{const n=diffD(d,pd(s.date));return n>0&&n<=10});const age=moonAge(d),lu=lunarAt(d);
+ if(sky){const n=diffD(d,pd(sky.date));items.push({cat:'sky',lab:n?`ほし ・ ${jd(sky.date)}`:'ほし ・ きょう',name:sky.name,one:sky.one,data:sky,id:'sky:'+sky.date+sky.name,moon:age})}
+ else items.push({cat:'sky',lab:'ほし ・ こよいの月',name:lu?moonName(lu.day):'月',one:`月齢${age.toFixed(1)}。`+(D.sky.month[m]||''),id:'sky:moon:'+ymd(d),moon:age,data:{name:lu?moonName(lu.day):'月',one:`月齢${age.toFixed(1)}`,more:D.sky.month[m]}});
+ const hs=D.days.history[md(d)];if(hs&&hs.length){const h=hs[0];items.push({cat:'history',lab:`きょうの れきし ・ ${h.era}`,name:h.name,one:h.one,data:h,id:'history:'+md(d)+h.name})}
+ else{const sh=Object.entries(D.days.seasonHistory||{}).find(([r])=>{const[a,b]=r.split('-').map(Number);return k.no>=a&&k.no<=b});items.push({cat:'history',lab:'この季節の れきし',name:sh?'暦と歴史':'準備中',one:sh?sh[1]:'この日の歴史は、ふくろう先生が調べておる途中じゃ。',id:'',empty:!sh,data:sh?{name:'この季節の歴史',one:sh[1]}:null})}
+ if(kd.drink)items.push({cat:'drink',lab:`おさけ ・ ${kd.drink.type}`,name:kd.drink.name,one:kd.drink.one[0],q:kd.drink.q,data:kd.drink,id:'drink:'+kd.drink.name});
+ else{const ds=D.drinks.filter(x=>x.months.includes(m)).sort((a,b)=>fav(b)-fav(a));const x=ds[0];if(x)items.push({cat:'drink',lab:`おさけ ・ ${x.type}`,name:x.name,one:x.one,data:{name:x.name,one:[x.one],more:[['くわしく',x.more]]},id:'drink:'+x.name})}
+ const ev=eventsOn(d).filter(x=>x.kind!=='暦');if(ev.length)items.push({cat:'event',lab:'ぎょうじ ・ きょう',name:ev[0].name,one:ev[0].one,data:ev[0],id:'event:'+ymd(d)+ev[0].name});
+ else{const u=upcoming(d,30).filter(x=>x.kind!=='星'&&x.kind!=='暦')[0];if(u)items.push({cat:'event',lab:`ぎょうじ ・ ${u.in===1?'あした':u.in+'日後'}`,name:u.name,one:u.one,data:u,id:'event:'+u.date+u.name})}
+ return items.filter(i=>st.cfg.topics[i.cat]!==0)}
+const fav=x=>(st.cfg.fav||[]).includes(x.type)?1:0;
+
+/* ========== 画面:きょう ========== */
+function header(){const d=new Date(),lu=lunarAt(d),age=moonAge(d);const r=activeRegion(),travel=r!==st.region;
+ return `<div class="top"><div><div class="d">${d.getMonth()+1}月${d.getDate()}日 ${WD[d.getDay()]}ようび</div><div class="s">${lu?`旧暦${lu.leap?'閏':''}${lu.month}月${lu.day}日 ・ ${moonName(lu.day)}`:''}</div></div>
+ <div class="seg" role="group" aria-label="地域"><button data-scope="local" aria-pressed="${scope==='local'}">${esc(travel?'旅先 ':'')}${esc(r.replace(/(都|府|県)$/,''))} ▾</button><button data-scope="all" aria-pressed="${scope==='all'}">全国</button></div></div>`}
+function homeV(){const d=new Date(),k=kouAt(d);if(!k)return '<div class="empty">暦のデータがこの日付に対応していません。</div>';const kd=kouData(k.no);
+ const letter=kd.letter||`今は${k.sekki?'':''}七十二候の「${kd.name}(${kd.yomi})」。${kd.meaning}頃じゃ。`;
+ const items=todayItems(d);const r=activeRegion(),p=pref(r);
+ const up=upcoming(d,40);const big=up.find(x=>x.kind==='暦'&&['冬至','夏至','春分','秋分','立春','立夏','立秋','立冬','大寒'].includes(x.name))||up.find(x=>x.kind!=='星')||up[0];
+ const bd=birthdaysSoon(d);const m=d.getMonth()+1;
+ const loc=scope==='local'?D.places.filter(x=>x.pref===r&&x.months.includes(m)):D.places.filter(x=>x.months.includes(m));
+ const locRegion=scope==='local'&&!loc.length?D.places.filter(x=>pref(x.pref).region===p.region&&x.months.includes(m)):[];
+ const go=goNow(d);
+ return `<div class="wrap">${header()}
+ <div class="owl">${OWL(84)}<div class="bubble"><small>フクロウ先生の きょうの一言</small><p>${esc(letter)}</p></div></div>
+ <div class="card" id="wxcard"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="lab" style="color:#5b6f86">てんき ・ ${esc(r)}</span><span class="note">Open-Meteo</span></div><div class="note" id="wxmsg" style="padding:8px 0">天気を読み込み中…</div></div>
+ <div class="sec"><h2>きょうの${items.length}つ</h2><span>押すとくわしく</span></div>
+ <div class="grid2">${items.map(tile).join('')}</div>
+ ${big?`<button class="cd" data-up="${esc(big.date)}"><div><small>もうすぐ ・ ${jdw(big.date)}</small><b>${esc(big.name)}まで あと${big.in}日</b><small>${esc(big.one||'')}</small></div>${ICON.event}</button>`:''}
+ ${bd.length?bd.map(b=>`<button class="cd" style="background:#fff;border:2px solid var(--line)" data-bd="${esc(b.id)}"><div><small>たいせつな人の たんじょうび</small><b>${esc(b.name)}さん${b.in===0?' きょうが誕生日':`まで あと${b.in}日`}</b><small>誕生日の花と花言葉、その日の候を見る ›</small></div><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="16" width="24" height="18" rx="3" fill="#f2c4b0"/><rect x="8" y="12" width="24" height="6" rx="2" fill="#b4533a"/><path d="M20 12v22" stroke="#fff6e8" stroke-width="3"/></svg></button>`).join(''):''}
+ <div class="sec"><h2>フクロウ先生の 小さな教室</h2></div>
+ <div class="list">${classroom(d,k,kd)}</div>
+ ${loc.length||locRegion.length?`<div class="sec"><h2>${scope==='local'?esc(r.replace(/(都|府|県)$/,''))+'の きせつ':'全国の きせつ'}</h2><span>${m}月</span></div><div class="list">${(loc.length?loc:locRegion).slice(0,6).map(placeRow).join('')}</div>${!loc.length&&locRegion.length?`<p class="note">${esc(r)}の話題はまだ少ないので、${esc(p.region)}の話題を出しています。</p>`:''}`:''}
+ ${go.length?`<div class="sec"><h2>行くなら今</h2><span>旅の候補から</span></div><div class="list">${go.map(placeRow).join('')}</div>`:''}
+ <p class="note" style="margin-top:20px">暦は国立天文台の暦要項と同じ方法で計算。天気:Open-Meteo.com(CC BY 4.0)。写真:Wikimedia Commons。花言葉は出典によって異なります。</p></div>`}
+function tile(i){const bgc=BG[i.cat];const night=i.cat==='sky';
+ return `<button class="tile${night?' night':''}" ${i.empty?'':`data-item="${esc(i.id)}"`}><div class="ph" style="background:${bgc}" ${i.q?`data-q="${esc(i.q)}"`:''}>${i.moon!==undefined&&i.cat==='sky'&&!i.data?.date?moonSVG(i.moon,56):ICON[i.cat]}</div>
+ <span class="lab">${esc(i.lab)}</span><b>${esc(i.name)}</b>${i.hk?`<span class="hk">花言葉 ${esc(i.hk.join('・'))}</span>`:''}<p>${esc(i.one)}</p></button>`}
+function classroom(d,k,kd){const rows=[];const nx=k.next?kouData(k.next.no):null;
+ rows.push(['こよみ','t-koyomi',kd.koyomi||(nx?`次の候は${jd(k.next.date)}の「${nx.name}(${nx.yomi})」。${nx.meaning}頃。`:'')]);
+ const mo=D.months.find(x=>x.month===d.getMonth()+1);
+ rows.push(['ことば','t-kotoba',kd.word?`${kd.word.kind}「${kd.word.name}」。${kd.word.one}`:`${mo.month}月は「${mo.name}(${mo.yomi})」。${mo.origin}。手紙の書き出しは「${mo.aisatsu[0]}」。`]);
+ if(kd.creature)rows.push(['いきもの','t-iki',`「${kd.creature.name}」。${kd.creature.one}`]);
+ return rows.map(([t,c,x])=>`<div class="row"><span class="tag ${c}">${t}</span><p style="margin:0;font-size:13.5px;line-height:1.7">${esc(x)}</p></div>`).join('')}
+function placeRow(x){const m=st.cands.includes(x.id);return `<button class="li" data-place="${esc(x.id)}"><span class="th" style="background:${BG.place}" data-q="${esc(x.name)}">${ICON.place}</span><span style="flex:1"><small>${esc(x.pref)} ・ ${esc(x.cat)} ・ ${monthsText(x.months)}${m?' ・ 旅の候補':''}</small><b>${esc(x.name)}</b><small>${esc(x.one)}</small></span></button>`}
+const monthsText=ms=>ms.length===12?'通年':ms.length>1&&ms.every((v,i)=>i===0||v===ms[i-1]+1)?`${ms[0]}〜${ms[ms.length-1]}月`:ms.map(x=>x+'月').join('・');
+function goNow(d){const m=d.getMonth()+1,n=m%12+1;return st.cands.map(id=>D.places.find(p=>p.id===id)).filter(p=>p&&p.months.length<12&&(p.months.includes(m)||p.months.includes(n)))}
+async function fillWeather(){const el=$('#wxcard');if(!el)return;const p=pref(activeRegion());const w=await weather(p);if(!$('#wxcard'))return;
+ if(!w){$('#wxmsg').textContent='天気を読み込めませんでした。電波の良い場所で開き直してください。';return}
+ const day=(i,l)=>`<div>${wxIcon(w.weather_code[i])}<span><small>${l} ${wxName(w.weather_code[i])}</small><b><span class="hot">${Math.round(w.temperature_2m_max[i])}℃</span> / <span class="cold">${Math.round(w.temperature_2m_min[i])}℃</span></b><small>降水 ${w.precipitation_probability_max[i]??'-'}%</small></span></div>`;
+ $('#wxcard').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="lab" style="color:#5b6f86">てんき ・ ${esc(p.name)}</span><button class="chip" data-x="week" style="min-height:30px;padding:2px 10px;font-size:12px">1週間</button></div><div class="wx">${day(0,'きょう')}${day(1,'あした')}</div><div class="warn">${esc(wxAdvice(w))}</div>`}
+
+/* ========== 詳細 ========== */
+function findItem(id){const d=new Date();for(const i of todayItems(d))if(i.id===id)return i;return null}
+function openOv(title,html){openStack.push([title,html]);$('#ovt').textContent=title;$('#ovb').innerHTML=html;$('#ov').classList.add('open');$('#ov').scrollTop=0;document.body.style.overflow='hidden';hydrateCommons($('#ovb'));hydratePhotos($('#ovb'))}
+function closeOv(){openStack.pop();if(openStack.length){const[t,h]=openStack.pop();openOv(t,h);return}$('#ov').classList.remove('open');document.body.style.overflow='';render()}
+const foldHTML=(title,pairs)=>pairs&&pairs.length?`<details class="fold"><summary>${esc(title)}</summary><div class="in">${pairs.map(([h,t])=>`<p><b>${esc(h)}</b><br>${esc(t)}</p>`).join('')}</div></details>`:'';
+function detailHTML(i){const x=i.data||{};const det=x.detail||x;const one=Array.isArray(det.one)?det.one:(det.one?[det.one]:[]);
+ const met=!!st.met[i.id];
+ return `<div class="hero" style="background:${BG[i.cat]}" ${i.q?`data-q="${esc(i.q)}"`:''}>${i.cat==='sky'&&i.moon!==undefined?moonSVG(i.moon,120):ICON[i.cat].replace(/width="54" height="54"/,'width="110" height="110"')}</div>${i.q?`<div class="credit" data-for="${esc(i.q)}"></div>`:''}
+ <div class="ttl"><small>${esc(i.lab)}</small><h1>${esc(i.name)}</h1>${i.yomi?`<span>${esc(i.yomi)}</span>`:''}${x.year?`<span>${x.year}年 ・ ${esc(x.era)}</span>`:''}</div>
+ ${i.hk?`<div class="hkbox"><span class="lab" style="color:var(--accd)">花言葉</span><div class="pills">${i.hk.map(h=>`<span>${esc(h)}</span>`).join('')}</div><p class="note" style="margin:8px 0 0">花言葉は本やサイトによって違うので、代表的なものを載せています。</p></div>`:''}
+ <div class="card"><span class="lab">まずこれだけ</span><ul class="pt">${(one.length?one:[i.one]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+ ${det.more&&!Array.isArray(det.more)?`<details class="fold" open><summary>もっと知る</summary><div class="in"><p>${esc(det.more)}</p></div></details>`:foldHTML('もっと知る',det.more)}
+ ${foldHTML('深掘り',det.deep)}
+ ${x.places&&x.places.length?`<div class="card"><span class="lab">ゆかりの場所</span>${x.places.map(p=>`<div class="row" style="align-items:center"><span style="flex:1;font-size:14px">${esc(p)}</span><a class="btn sm" href="https://maps.apple.com/?q=${encodeURIComponent(p.replace(/\(.*\)/,''))}" target="_blank" rel="noopener">地図</a></div>`).join('')}</div>`:''}
+ ${(i.data?.related||[]).length?`<div style="margin-top:12px"><span class="lab">関連</span><div class="chips" style="margin-top:6px">${i.data.related.map(r=>`<span class="chip">${esc(r)}</span>`).join('')}</div></div>`:''}
+ <div class="btns"><button class="btn${met?'':' pri'}" data-met="${esc(i.id)}">${met?'出会った ✓':'出会った'}</button><button class="btn" data-ask="${esc(i.id)}">先生に聞く</button></div>
+ ${met?`<p class="note">${jd(st.met[i.id].date)}に出会いました。${st.met[i.id].pid?'':'写真を追加すると図鑑に残ります。'}</p>${st.met[i.id].pid?`<div class="hero" style="height:180px;margin-top:6px" data-pid="${esc(st.met[i.id].pid)}"></div>`:`<button class="btn sm" data-metphoto="${esc(i.id)}">写真を追加</button>`}`:''}
+ <p class="note" style="margin-top:14px">内容はふくろう先生(Claude)が調べてまとめたものです。気になる点は「先生に聞く」で確かめてください。</p>`}
+function openItem(id){const i=findItem(id)||metItem(id);if(!i){toast('この項目は今日の一覧にありません');return}openOv(i.lab.split(' ・ ')[0],detailHTML(i))}
+function metItem(id){const m=st.met[id];return m?{...m.item,id}:null}
+function ask(i){const x=i.data||{};const ctx=`【${i.lab}】${i.name}${i.yomi?`(${i.yomi})`:''}\n${[].concat(x.detail?.one||x.one||i.one).join('\n')}`;
+ const q=`あなたは日本の季節の文化(暦・花・旬・酒・行事・歴史・星)にくわしい先生です。日本語で、楽しく、でも正確に教えてください。確かでないことは確かでないと書いてください。\n\n${ctx}\n\n質問:これについて、もっとくわしく、おもしろい話や楽しみ方を教えてください。`;
+ try{navigator.clipboard.writeText(q).catch(()=>{})}catch(_){}
+ window.open('https://claude.ai/new?q='+encodeURIComponent(q),'_blank','noopener');toast('質問を入れてClaudeを開きます(入っていなければ貼り付けて)')}
+
+/* ========== 候の扉 ========== */
+function maybeDoor(){const k=kouAt(new Date());if(!k)return;const key=k.date;if(st.seen[key])return;const kd=kouData(k.no);
+ const el=$('#door');el.innerHTML=`<div class="door"><div style="font-size:13px;color:var(--acc);font-weight:700">${esc(kd.sekki)} ・ ${esc(kd.phase)} ・ 第${k.no}候</div><h1>${esc(kd.name)}</h1><div style="font-size:15px;color:var(--sub);letter-spacing:.1em">${esc(kd.yomi)}</div>
+ <p style="font-size:16px;line-height:1.9;margin:18px 0">${esc(kd.meaning)}頃。</p>${OWL(110)}<div class="bubble" style="max-width:420px;margin-top:10px;text-align:left"><small>フクロウ先生より</small><p>${esc(kd.letter||`新しい候が来たぞ。この5日ほどの季節の移ろいを、一緒に探しにいこう。`)}</p></div>
+ <div style="margin-top:14px;font-size:14px">この候の花 <b>${esc(kd.flower.name)}</b>(花言葉:${esc(kd.flower.hanakotoba.join('・'))})</div>
+ <button class="btn pri" style="margin-top:22px;min-width:200px" data-x="doorclose">はじめる</button></div>`;
+ el.classList.add('open');document.body.style.overflow='hidden';st.seen[key]=1;save()}
+
+/* ========== 誕生日 ========== */
+function nextBirthday(b,d){const[m,dd]=b.md.split('-').map(Number);let t=new Date(d.getFullYear(),m-1,dd);if(diffD(d,t)<0)t=new Date(d.getFullYear()+1,m-1,dd);return t}
+function birthdaysSoon(d){return st.birthdays.map(b=>{const t=nextBirthday(b,d);return {...b,in:diffD(d,t),date:ymd(t)}}).filter(b=>b.in<=30).sort((a,b)=>a.in-b.in)}
+function birthdayHTML(b){const t=nextBirthday(b,new Date());const k=kouAt(t);const kd=k?kouData(k.no):null;const s=sekkiAt(t);
+ return `<div class="ttl"><small>たいせつな人の たんじょうび</small><h1>${esc(b.name)}さん</h1><span>${jdw(ymd(t))}</span></div>
+ ${kd?`<div class="hero" style="background:${BG.flower};margin-top:12px" data-q="${esc(kd.flower.q)}">${ICON.flower.replace(/width="54" height="54"/,'width="110" height="110"')}</div><div class="credit" data-for="${esc(kd.flower.q)}"></div>
+ <div class="hkbox"><span class="lab" style="color:var(--accd)">誕生日の頃の花 ・ ${esc(kd.flower.name)}</span><div class="pills">${kd.flower.hanakotoba.map(h=>`<span>${esc(h)}</span>`).join('')}</div><p style="margin:8px 0 0;font-size:14px">${esc(kd.flower.one)}</p></div>
+ <div class="card"><span class="lab">誕生日の候</span><h2 style="font-size:22px;margin-top:4px">${esc(kd.name)}</h2><div class="note">${esc(kd.yomi)} ・ ${esc(s?s.sekki:'')} ${esc(kd.phase)}</div><p style="margin:6px 0 0;font-size:14.5px">${esc(kd.meaning)}頃。</p></div>
+ <div class="card"><span class="lab">メッセージに添えるなら</span><p id="bdmsg" style="margin:6px 0 0;font-size:14.5px">お誕生日おめでとう。${esc(b.name)}さんの誕生日は七十二候の「${esc(kd.name)}」、${esc(kd.meaning)}頃。この季節の花は${esc(kd.flower.name)}で、花言葉は「${esc(kd.flower.hanakotoba[0])}」だそうです。</p><div class="btns"><button class="btn pri" data-x="bdshare">メッセージを送る</button></div></div>`:''}
+ <div class="btns"><button class="btn" data-bddel="${esc(b.id)}">登録を消す</button></div>
+ <p class="note">誕生日の花は、その日の七十二候の花を表示しています。名前と誕生日はこのiPhoneの中だけに保存されます。</p>`}
+
+/* ========== 画面:こよみ ========== */
+function wheelSVG(d){const names=['立春','雨水','啓蟄','春分','清明','穀雨','立夏','小満','芒種','夏至','小暑','大暑','立秋','処暑','白露','秋分','寒露','霜降','立冬','小雪','大雪','冬至','小寒','大寒'];
+ const col=i=>['#f4c4cc','#b9dbbd','#f0c88f','#bccbe0'][Math.floor(i/6)];const cur=sekkiAt(d);const ci=names.indexOf(cur?.sekki);const cx=160,R=146,r=98;let s='';
+ const pt=(rad,a)=>[cx+rad*Math.cos(a),cx+rad*Math.sin(a)];
+ names.forEach((n,i)=>{const a0=(-90+i*15+.6)*Math.PI/180,a1=(-90+(i+1)*15-.6)*Math.PI/180;const p=[pt(R,a0),pt(R,a1),pt(r,a1),pt(r,a0)];const on=i===ci;
+  s+=`<path d="M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)} A${R} ${R} 0 0 1 ${p[1][0].toFixed(1)} ${p[1][1].toFixed(1)} L${p[2][0].toFixed(1)} ${p[2][1].toFixed(1)} A${r} ${r} 0 0 0 ${p[3][0].toFixed(1)} ${p[3][1].toFixed(1)} Z" fill="${on?'#b4533a':col(i)}"/>`;
+  const am=(-90+i*15+7.5)*Math.PI/180,[x,y]=pt((R+r)/2,am);s+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="11.5" font-weight="700" fill="${on?'#fff':'#3b3029'}" text-anchor="middle" dominant-baseline="central">${n}</text>`});
+ return `<svg width="320" height="320" viewBox="0 0 320 320" role="img" aria-label="二十四節気の輪。今は${esc(cur?.sekki||'')}">${s}</svg>`}
+function koyomiV(){const d=new Date(),k=kouAt(d),kd=kouData(k.no),s=sekkiAt(d),lu=lunarAt(d),age=moonAge(d);
+ const list=KOU.slice(k.idx,k.idx+72);
+ const moons=MOON.filter(m=>(m.type==='new'||m.type==='full')&&m.date>=ymd(d)).slice(0,4);const mo=D.months.find(x=>x.month===d.getMonth()+1);
+ const zs=(D.cal.zassetsu||[]).filter(z=>z.date>=ymd(d)).slice(0,4);
+ return `<div class="wrap"><div class="top"><div><div class="d">こよみ</div><div class="s">${d.getFullYear()}年 ・ ${esc(mo.name)}</div></div></div>
+ <div class="ring" style="position:relative;margin-top:6px">${wheelSVG(d)}<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:180px"><div class="note">${esc(s?.sekki||'')} ・ ${esc(kd.phase)}</div><div style="font-size:24px;font-weight:900;line-height:1.3">${esc(kd.name)}</div><div class="note">${esc(kd.yomi)}</div></div></div>
+ <div class="card"><span class="lab">今の候 ・ 第${k.no}候</span><p style="margin:4px 0 0;font-size:14.5px">${esc(kd.meaning)}頃。${k.next?`次の候は${jd(k.next.date)}から。`:''}</p></div>
+ <div class="card" style="display:flex;gap:14px;align-items:center">${moonSVG(age,70)}<div><span class="lab">月</span><div style="font-size:17px;font-weight:900">${esc(lu?moonName(lu.day):'')} ・ 月齢${age.toFixed(1)}</div><div class="note">旧暦${lu?`${lu.leap?'閏':''}${lu.month}月(${LUNAR_NAME[lu.month]})${lu.day}日`:''}</div><div class="note">${moons.map(m=>`${m.type==='new'?'新月':'満月'} ${jd(m.date)}`).join(' ・ ')}</div></div></div>
+ <div class="card"><span class="lab">${esc(mo.month)}月の名前 ・ ${esc(mo.name)}(${esc(mo.yomi)})</span><p style="margin:4px 0 0;font-size:14px">${esc(mo.origin)}。時候の挨拶は「${esc(mo.aisatsu.join('」「'))}」。</p></div>
+ ${zs.length?`<div class="card"><span class="lab">これからの雑節</span>${zs.map(z=>`<div class="row"><span style="width:76px;flex:none;font-weight:700">${jd(z.date)}</span><span style="font-size:14px">${esc(z.name)}</span></div>`).join('')}</div>`:''}
+ <div class="sec"><h2>これからの七十二候</h2><span>押すとくわしく</span></div>
+ <div class="list">${list.map(x=>{const q=kouData(x.no);const now=x.no===k.no&&x.date===k.date;return `<button class="li" data-kou="${x.no}" style="${now?'background:var(--accs);margin:0 -14px;padding:10px 14px;width:calc(100% + 28px)':''}"><span style="width:64px;flex:none;font-size:13px;font-weight:700;color:${now?'var(--acc)':'var(--sub)'}">${jd(x.date)}</span><span style="flex:1"><b>${esc(q.name)}</b><small>${esc(q.yomi)} ・ ${esc(q.sekki)}${esc(q.phase)}</small></span></button>`}).join('')}</div></div>`}
+function kouHTML(no){const kd=kouData(no);const dates=KOU.filter(x=>x.no===no&&x.date>=ymd(addD(new Date(),-370))).slice(0,2);
+ return `<div class="ttl"><small>${esc(kd.sekki)} ・ ${esc(kd.phase)} ・ 第${no}候</small><h1>${esc(kd.name)}</h1><span>${esc(kd.yomi)}</span></div>
+ <div class="card"><span class="lab">意味</span><p style="margin:4px 0 0;font-size:15px">${esc(kd.meaning)}頃。</p><p class="note" style="margin:6px 0 0">${dates.map(x=>`${x.date.slice(0,4)}年は${jd(x.date)}から`).join(' ・ ')}</p></div>
+ <div class="hero" style="background:${BG.flower};height:180px;margin-top:12px" data-q="${esc(kd.flower.q)}">${ICON.flower}</div><div class="credit" data-for="${esc(kd.flower.q)}"></div>
+ <div class="hkbox"><span class="lab" style="color:var(--accd)">この候の花 ・ ${esc(kd.flower.name)}(${esc(kd.flower.yomi)})</span><div class="pills">${kd.flower.hanakotoba.map(h=>`<span>${esc(h)}</span>`).join('')}</div><p style="margin:8px 0 0;font-size:14px">${esc(kd.flower.one)}</p></div>
+ ${kd.letter?`<div class="owl">${OWL(60)}<div class="bubble"><small>フクロウ先生</small><p>${esc(kd.letter)}</p></div></div>`:''}
+ ${kd.food?`<div class="card"><span class="lab">旬 ・ ${esc(kd.food.name)}</span><p style="margin:4px 0 0;font-size:14px">${esc(kd.food.one.join(' / '))}</p></div>`:''}
+ ${kd.drink?`<div class="card"><span class="lab">お酒 ・ ${esc(kd.drink.name)}</span><p style="margin:4px 0 0;font-size:14px">${esc(kd.drink.one.join(' / '))}</p></div>`:''}`}
+
+/* ========== 画面:おさけ ========== */
+let sakeType=null;
+function sakeV(){const d=new Date(),m=d.getMonth()+1;const types=['焼酎','ウイスキー','日本酒','ワイン','その他'];sakeType=sakeType||st.cfg.fav[0]||'焼酎';
+ const now=D.drinks.filter(x=>x.type===sakeType&&x.months.includes(m));const later=D.drinks.filter(x=>x.type===sakeType&&!x.months.includes(m));
+ const logs=st.drinks.slice().sort((a,b)=>b.date.localeCompare(a.date));const prefs=[...new Set(st.drinks.map(x=>x.pref).filter(Boolean))];
+ return `<div class="wrap"><div class="top"><div><div class="d">おさけ</div><div class="s">${m}月の楽しみ方と、飲んだ記録</div></div><button class="btn sm pri" data-x="addlog">記録する</button></div>
+ <div class="hscroll" style="margin-top:6px">${types.map(t=>`<button class="chip" data-st="${t}" aria-pressed="${sakeType===t}">${t}${st.cfg.fav.includes(t)?' ★':''}</button>`).join('')}</div>
+ <div class="sec"><h2>${m}月の${esc(sakeType)}</h2></div>
+ ${now.length?`<div class="list">${now.map(x=>drinkRow(x,true)).join('')}</div>`:'<div class="empty">今月の話題はありません。下の一年の流れから見てみてください。</div>'}
+ <div class="sec"><h2>一年の流れ</h2></div>
+ <div class="card">${D.drinks.filter(x=>x.type===sakeType).map(x=>`<div style="display:grid;grid-template-columns:92px repeat(12,minmax(0,1fr));gap:2px;align-items:center;font-size:12px;margin:6px 0"><span style="font-weight:700">${esc(x.name)}</span>${Array.from({length:12},(_,i)=>`<i style="height:10px;border-radius:3px;background:${x.months.includes(i+1)?(i+1===m?'#b4533a':'#e7b98a'):'#f6ecdd'}"></i>`).join('')}</div>`).join('')}<div style="display:grid;grid-template-columns:92px repeat(12,minmax(0,1fr));gap:2px;font-size:10.5px;color:var(--sub);text-align:center"><span></span>${Array.from({length:12},(_,i)=>`<span>${i+1}</span>`).join('')}</div></div>
+ <div class="sec"><h2>記録帳</h2><span>${logs.length}杯</span></div>
+ ${logs.length?`<div class="mg">${logs.slice(0,30).map(x=>`<button class="m" data-log="${esc(x.id)}"><div class="p" style="background:${BG.drink}" ${x.pid?`data-pid="${esc(x.pid)}"`:''}>${x.pid?'':ICON.drink}</div><div class="t">${esc(x.name)}<small>${'★'.repeat(x.rating||0)} ${jd(x.date)}</small></div></button>`).join('')}</div>`:'<div class="empty">飲んだお酒を記録すると、ここに並びます。</div>'}
+ ${prefs.length?`<div class="card"><span class="lab">お酒の都道府県めぐり ・ ${prefs.length}/47</span><div class="prog" style="margin:6px 0"><i style="width:${prefs.length/47*100}%"></i></div><div class="chips">${prefs.map(p=>`<span class="chip" style="background:var(--accs)">${esc(p)}</span>`).join('')}</div></div>`:''}
+ <div class="sec"><h2>飲みたいリスト</h2><button class="chip" data-x="addwish">追加</button></div>
+ ${st.wish.length?`<div class="list">${st.wish.map(w=>`<div class="row" style="align-items:center"><span style="flex:1;font-size:14.5px;font-weight:700">${esc(w.name)}<small style="display:block;font-weight:500;color:var(--sub)">${esc(w.memo||'')}</small></span><button class="chip" data-wishdel="${esc(w.id)}">消す</button></div>`).join('')}</div>`:'<div class="empty">気になるお酒をメモしておけます。</div>'}</div>`}
+function drinkRow(x,on){return `<div class="row"><span class="tag t-kotoba">${on?'今月':monthsText(x.months)}</span><div style="flex:1"><b style="font-size:15px">${esc(x.name)}</b><p style="margin:2px 0 0;font-size:13.5px">${esc(x.one)}</p><p class="note" style="margin:2px 0 0">${esc(x.more)}</p></div></div>`}
+function logForm(x){x=x||{id:'',name:'',type:sakeType||'焼酎',rating:0,memo:'',place:'',pref:'',food:'',date:ymd(new Date()),pid:''};logDraft={...x};
+ return `<div class="field"><label for="lgname">お酒の名前</label><input id="lgname" value="${esc(x.name)}" placeholder="黒霧島、山崎12年 など"></div>
+ <div class="field"><label for="lgtype">種類</label><select id="lgtype">${['焼酎','ウイスキー','日本酒','ワイン','ビール','その他'].map(t=>`<option${t===x.type?' selected':''}>${t}</option>`).join('')}</select></div>
+ <div class="field"><label>評価</label><div class="stars" id="lgstars">${[1,2,3,4,5].map(n=>`<button data-star="${n}" aria-pressed="${n<=x.rating}" aria-label="${n}">★</button>`).join('')}</div></div>
+ <div class="field"><label for="lgmemo">味・香りのメモ</label><textarea id="lgmemo" rows="3" placeholder="甘い香り、すっきり、お湯割りが合う など">${esc(x.memo)}</textarea></div>
+ <div class="field"><label for="lgfood">合わせた肴</label><input id="lgfood" value="${esc(x.food)}" placeholder="ぶり大根"></div>
+ <div class="field"><label for="lgplace">飲んだ場所</label><input id="lgplace" value="${esc(x.place)}" placeholder="家、近所の居酒屋 など"></div>
+ <div class="field"><label for="lgpref">お酒の産地(都道府県)</label><select id="lgpref"><option value="">選ばない</option>${D.prefs.map(p=>`<option${p.name===x.pref?' selected':''}>${p.name}</option>`).join('')}</select></div>
+ <div class="field"><label for="lgdate">日付</label><input id="lgdate" type="date" value="${esc(x.date)}"></div>
+ <div id="lgph" style="margin-top:10px">${x.pid?`<div class="hero" style="height:180px" data-pid="${esc(x.pid)}"></div>`:''}</div>
+ <div class="btns"><button class="btn" data-x="lgphoto">写真</button><button class="btn pri" data-x="lgsave">保存する</button></div>${x.id?`<div class="btns"><button class="btn" data-lgdel="${esc(x.id)}">この記録を消す</button></div>`:''}`}
+let logDraft=null;
+
+/* ========== 画面:おでかけ ========== */
+let tripMonth=null,tripRegion='全国';
+function tripV(){const d=new Date();tripMonth=tripMonth||d.getMonth()+1;const regions=['全国','北海道','東北','関東','中部','近畿','中国','四国','九州・沖縄'];
+ const t=st.trip;const ps=D.places.filter(x=>x.months.includes(tripMonth)&&(tripRegion==='全国'||pref(x.pref).region===tripRegion));
+ const cands=st.cands.map(id=>D.places.find(p=>p.id===id)).filter(Boolean);const go=goNow(d);
+ return `<div class="wrap"><div class="top"><div><div class="d">おでかけ</div><div class="s">季節に合わせて旅を考える</div></div></div>
+ <div class="card" style="background:var(--navys);border-color:var(--navys)"><span class="lab" style="color:var(--navy)">旅先モード</span>
+ ${t?`<p style="margin:4px 0 0;font-size:15px;font-weight:900">${esc(t.pref)} ・ ${jd(t.from)}〜${jd(t.to)}</p><p class="note" style="margin:2px 0 0">旅行中は、ホームの地域と天気が旅先に切り替わります。</p><div class="btns"><button class="btn pri" data-x="tripview">旅先の季節を見る</button><button class="btn" data-x="tripend">終わる</button></div>`
+ :`<p style="margin:4px 0 0;font-size:14px">行き先と日程を選ぶと、その土地・その時期の花、旬、祭り、お酒、ゆかりの歴史をまとめて見られます。</p>
+ <div class="field"><label for="tpref">行き先</label><select id="tpref">${D.prefs.map(p=>`<option${p.name==='京都府'?' selected':''}>${p.name}</option>`).join('')}</select></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="field"><label for="tfrom">出発</label><input id="tfrom" type="date" value="${ymd(addD(d,7))}"></div><div class="field"><label for="tto">帰り</label><input id="tto" type="date" value="${ymd(addD(d,9))}"></div></div>
+ <div class="btns"><button class="btn pri" data-x="tripstart">旅先の季節を見る</button></div>`}</div>
+ ${go.length?`<div class="sec"><h2>行くなら今</h2><span>今月・来月が見頃</span></div><div class="list">${go.map(placeRow).join('')}</div>`:''}
+ <div class="sec"><h2>旅の候補</h2><span>${cands.length}件</span></div>
+ ${cands.length?`<div class="list">${cands.map(placeRow).join('')}</div>`:'<div class="empty">気になる場所を「旅の候補に追加」すると、見頃の時期にお知らせします。</div>'}
+ <div class="sec"><h2>季節で探す</h2></div>
+ <div class="hscroll">${Array.from({length:12},(_,i)=>`<button class="chip" data-tm="${i+1}" aria-pressed="${tripMonth===i+1}">${i+1}月</button>`).join('')}</div>
+ <div class="hscroll" style="margin-top:6px">${regions.map(r=>`<button class="chip" data-tr="${r}" aria-pressed="${tripRegion===r}">${r}</button>`).join('')}</div>
+ <div style="height:8px"></div>${ps.length?`<div class="list">${ps.map(placeRow).join('')}</div>`:'<div class="empty">この条件の場所はまだ登録がありません。ふくろう先生が少しずつ増やしていきます。</div>'}</div>`}
+function placeHTML(x){const c=st.cands.includes(x.id);return `<div class="hero" style="background:${BG.place}" data-q="${esc(x.name)}">${ICON.place.replace(/width="54" height="54"/,'width="110" height="110"')}</div><div class="credit" data-for="${esc(x.name)}"></div>
+ <div class="ttl"><small>${esc(x.pref)} ・ ${esc(x.cat)}</small><h1>${esc(x.name)}</h1><span>見頃・時期 ${monthsText(x.months)}</span></div>
+ <div class="card"><span class="lab">まずこれだけ</span><p style="margin:4px 0 0;font-size:15px">${esc(x.one)}</p></div>${x.more?`<details class="fold" open><summary>もっと知る</summary><div class="in"><p>${esc(x.more)}</p></div></details>`:''}
+ <div class="btns"><button class="btn${c?'':' pri'}" data-cand="${esc(x.id)}">${c?'旅の候補から外す':'旅の候補に追加'}</button><a class="btn" href="https://maps.apple.com/?q=${encodeURIComponent(x.name)}" target="_blank" rel="noopener">地図で見る</a></div>
+ <div class="btns"><button class="btn" data-met="place:${esc(x.id)}">${st.met['place:'+x.id]?'行った ✓':'行った'}</button></div>
+ <p class="note">日程は年によって変わります。出かける前に公式の情報を確かめてください。</p>`}
+function tripHTML(t){const days=[];for(let d=pd(t.from);d<=pd(t.to)&&days.length<14;d=addD(d,1))days.push(new Date(d));const ms=[...new Set(days.map(d=>d.getMonth()+1))];const p=pref(t.pref);
+ const kous=[...new Map(days.map(d=>{const k=kouAt(d);return [k.no,k]})).values()];
+ const local=D.places.filter(x=>x.pref===t.pref&&x.months.some(m=>ms.includes(m)));const near=D.places.filter(x=>x.pref!==t.pref&&pref(x.pref).region===p.region&&x.months.some(m=>ms.includes(m)));
+ const hist=Object.entries(D.days.history).flatMap(([k,a])=>a.map(h=>({...h,md:k}))).filter(h=>h.places.some(pl=>pl.includes(t.pref)));
+ const ev=days.flatMap(d=>eventsOn(d).map(e=>({...e,date:ymd(d)})));const dr=D.drinks.filter(x=>x.months.some(m=>ms.includes(m))).sort((a,b)=>fav(b)-fav(a)).slice(0,4);
+ return `<div class="ttl"><small>旅先モード</small><h1>${esc(t.pref)}</h1><span>${jdw(t.from)}〜${jdw(t.to)}</span></div>
+ <div class="card" id="tripwx"><span class="lab" style="color:#5b6f86">旅先の天気</span><p class="note" style="margin:4px 0 0">${diffD(new Date(),pd(t.from))<=6?'読み込み中…':'出発の1週間前から表示されます。'}</p></div>
+ <div class="card"><span class="lab">旅の間の暦</span>${kous.map(k=>{const q=kouData(k.no);return `<div class="row"><span class="tag t-koyomi">第${k.no}候</span><div><b>${esc(q.name)}</b>(${esc(q.yomi)})<p style="margin:2px 0 0;font-size:13.5px">${esc(q.meaning)}頃。花は${esc(q.flower.name)}(花言葉:${esc(q.flower.hanakotoba[0])})${q.food?`、旬は${esc(q.food.name)}`:''}。</p></div></div>`}).join('')}</div>
+ ${ev.length?`<div class="card"><span class="lab">旅の間の行事・暦</span>${ev.map(e=>`<div class="row"><span style="width:64px;flex:none;font-weight:700">${jd(e.date)}</span><span style="font-size:14px"><b>${esc(e.name)}</b> ${esc(e.one||'')}</span></div>`).join('')}</div>`:''}
+ <div class="sec"><h2>${esc(t.pref)}の見どころ</h2></div>${local.length?`<div class="list">${local.map(placeRow).join('')}</div>`:'<div class="empty">この時期の登録はまだありません。下の近くの地域も見てみてください。</div>'}
+ ${near.length?`<div class="sec"><h2>${esc(p.region)}の見どころ</h2></div><div class="list">${near.map(placeRow).join('')}</div>`:''}
+ ${hist.length?`<div class="sec"><h2>ゆかりの歴史</h2></div><div class="list">${hist.map(h=>`<div class="row"><span class="tag t-kotoba">${h.year}</span><div><b>${esc(h.name)}</b><p style="margin:2px 0 0;font-size:13px">${esc(h.places.filter(pl=>pl.includes(t.pref)).join('、'))}</p></div></div>`).join('')}</div>`:''}
+ <div class="sec"><h2>この季節のお酒</h2></div><div class="list">${dr.map(x=>drinkRow(x,true)).join('')}</div>
+ <div class="btns"><button class="btn pri" data-x="tripask">この旅について先生に聞く</button></div>`}
+async function fillTripWx(t){const el=$('#tripwx');if(!el||diffD(new Date(),pd(t.from))>6)return;const w=await weather(pref(t.pref));if(!w||!$('#tripwx'))return;
+ const rows=w.time.map((s,i)=>({s,i})).filter(x=>x.s>=t.from&&x.s<=t.to);
+ el.innerHTML=`<span class="lab" style="color:#5b6f86">旅先の天気</span>${rows.length?rows.map(({s,i})=>`<div class="row" style="align-items:center">${wxIcon(w.weather_code[i],34)}<span style="width:76px;font-weight:700">${jdw(s)}</span><span><span class="hot">${Math.round(w.temperature_2m_max[i])}℃</span> / <span class="cold">${Math.round(w.temperature_2m_min[i])}℃</span> ・ 降水${w.precipitation_probability_max[i]}%</span></div>`).join(''):'<p class="note">予報の範囲外です。</p>'}`}
+
+/* ========== 画面:ずかん ========== */
+const SEASON=d=>{const m=pd(d).getMonth()+1;return m>=3&&m<=5?'春':m>=6&&m<=8?'夏':m>=9&&m<=11?'秋':'冬'};
+function zukanV(){const d=new Date();const ms=Object.entries(st.met).map(([id,v])=>({id,...v})).sort((a,b)=>b.date.localeCompare(a.date));
+ const by={春:0,夏:0,秋:0,冬:0};ms.forEach(x=>by[SEASON(x.date)]++);
+ const ago=ms.filter(x=>{const t=pd(x.date);return t.getFullYear()<d.getFullYear()&&Math.abs(diffD(new Date(d.getFullYear(),t.getMonth(),t.getDate()),d))<=3});
+ const m=d.getMonth()+1,thisM=ms.filter(x=>x.date.startsWith(ymd(d).slice(0,7)));const cnt=c=>thisM.filter(x=>x.id.startsWith(c+':')).length;
+ const odai=[['今月の花に3つ出会う',cnt('flower'),3],['旬の食べものを3つ味わう',cnt('food'),3],['夜空の出来事を1つ見る',cnt('sky'),1],['お酒を2杯記録する',st.drinks.filter(x=>x.date.startsWith(ymd(d).slice(0,7))).length,2],['行事を1つ楽しむ',cnt('event'),1]];
+ const total=ms.length,prefs=new Set(st.drinks.map(x=>x.pref).filter(Boolean)).size;
+ const badges=[['はじめの一歩',total>=1],['十の出会い',total>=10],['五十の出会い',total>=50],['百の出会い',total>=100],['四季をめぐる',Object.values(by).every(v=>v>0)],['お題名人',odai.every(o=>o[1]>=o[2])],['酒どころ巡り',prefs>=5],['わたしの一本',st.tree.photos.length>=4]];
+ return `<div class="wrap"><div class="top"><div><div class="d">ずかん</div><div class="s">出会った季節が、ここに集まります</div></div><button class="ib" data-x="settings" aria-label="設定"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg></button></div>
+ <div class="grid2" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px">${Object.entries(by).map(([s,n])=>`<div class="card" style="margin:0;padding:10px;text-align:center${SEASON(ymd(d))===s?';border-color:var(--acc)':''}"><div class="note">${s}</div><div style="font-size:20px;font-weight:900">${n}</div></div>`).join('')}</div>
+ <div class="sec"><h2>${m}月のお題</h2></div><div class="list">${odai.map(([t,n,g])=>`<div class="row" style="align-items:center"><span style="flex:1;font-size:14px;font-weight:700">${t}</span><span style="width:90px"><div class="prog"><i style="width:${Math.min(100,n/g*100)}%"></i></div></span><span class="note" style="width:40px;text-align:right">${Math.min(n,g)}/${g}</span></div>`).join('')}</div>
+ <div class="sec"><h2>バッジ</h2></div><div class="chips" style="gap:4px">${badges.map(([t,on])=>`<span class="badge${on?' on':''}"><i>${on?'★':'?'}</i>${t}</span>`).join('')}</div>
+ ${ago.length?`<div class="sec"><h2>1年前の今ごろ</h2></div><div class="mg">${ago.map(metTile).join('')}</div>`:''}
+ <div class="sec"><h2>出会ったもの</h2><span>${total}</span></div>${ms.length?`<div class="mg">${ms.slice(0,60).map(metTile).join('')}</div>`:'<div class="empty">花や旬の食べものの「出会った」を押すと、ここに集まります。</div>'}
+ <div class="sec"><h2>わたしの一本</h2><span>${esc(st.tree.name||'')}</span></div>
+ <div class="card">${st.tree.name?`<p class="note" style="margin:0 0 8px">同じ場所から季節ごとに撮ると、1年で四季のアルバムになります。</p><div class="mg">${st.tree.photos.map(p=>`<div class="m"><div class="p" data-pid="${esc(p.pid)}"></div><div class="t">${jd(p.date)}<small>${esc(p.kou)}</small></div></div>`).join('')}</div><div class="btns"><button class="btn pri" data-x="treephoto">今日の一枚を撮る</button></div>`
+ :`<p style="margin:0;font-size:14px">近所の木を1本決めて、季節ごとに見守りましょう。</p><div class="field"><label for="treename">木の名前</label><input id="treename" placeholder="公園の桜、家の前の銀杏 など"></div><div class="btns"><button class="btn pri" data-x="treeset">この木に決める</button></div>`}</div></div>`}
+function metTile(x){return `<button class="m" data-item="${esc(x.id)}"><div class="p" style="background:${BG[x.item?.cat]||'#f3e3c9'}" ${x.pid?`data-pid="${esc(x.pid)}"`:''}>${x.pid?'':(ICON[x.item?.cat]||'')}</div><div class="t">${esc(x.item?.name||'')}<small>${jd(x.date)}</small></div></button>`}
+
+/* ========== 設定 ========== */
+function settingsHTML(){const c=st.cfg,p=pref(st.region);const T={flower:'はな',food:'しゅんの たべもの',sky:'ほし',history:'れきし',drink:'おさけ',event:'ぎょうじ'};
+ const owm=`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=2`;
+ return `<div class="card"><span class="lab">地元にする地域</span><div class="field"><label for="sregion">都道府県</label><select id="sregion">${D.prefs.map(x=>`<option${x.name===st.region?' selected':''}>${x.name}</option>`).join('')}</select></div><div class="btns"><button class="btn" data-x="geo">現在地から選ぶ</button></div></div>
+ <div class="card"><span class="lab">ホームに出すトピック</span><div class="chips" style="margin-top:6px">${Object.entries(T).map(([k,v])=>`<button class="chip" data-topic="${k}" aria-pressed="${c.topics[k]!==0}" style="border:2px solid var(--line)">${v}</button>`).join('')}</div></div>
+ <div class="card"><span class="lab">お気に入りのお酒</span><div class="chips" style="margin-top:6px">${['焼酎','ウイスキー','日本酒','ワイン','その他'].map(t=>`<button class="chip" data-fav="${t}" aria-pressed="${c.fav.includes(t)}" style="border:2px solid var(--line)">${t}</button>`).join('')}</div></div>
+ <div class="card"><span class="lab">天気で知らせる条件</span><p class="note" style="margin:2px 0 0">ホームの一言と、ショートカットの通知に使います。</p>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="field"><label for="crain">降水確率(%以上)</label><input id="crain" type="number" inputmode="numeric" value="${c.rain}"></div><div class="field"><label for="chot">暑い(最高℃以上)</label><input id="chot" type="number" inputmode="numeric" value="${c.hot}"></div><div class="field"><label for="ccold">寒い(最低℃以下)</label><input id="ccold" type="number" inputmode="numeric" value="${c.cold}"></div><div class="field"><label for="cdrop">急に寒く(℃下がる)</label><input id="cdrop" type="number" inputmode="numeric" value="${c.drop}"></div></div>
+ <div class="btns"><button class="btn pri" data-x="savecond">条件を保存</button></div>
+ <details class="fold" style="background:var(--bg)"><summary>前日の夜に通知する(ショートカット)</summary><div class="in"><p>iPhoneの「ショートカット」アプリで、毎晩あしたの天気を確かめて通知できます。手順はセットアップの手引きにあります。ショートカットの「URLの内容を取得」に入れるURLはこちら:</p><p style="word-break:break-all;font-size:12px;background:#fff;border-radius:10px;padding:8px">${esc(owm)}</p><button class="btn sm" data-copy="${esc(owm)}">URLをコピー</button><p class="note">条件:降水確率${c.rain}%以上 / 最高${c.hot}℃以上 / 最低${c.cold}℃以下</p></div></details></div>
+ <div class="card"><span class="lab">たいせつな人の誕生日</span>${st.birthdays.map(b=>`<div class="row" style="align-items:center"><span style="flex:1;font-weight:700">${esc(b.name)}さん <span class="note">${Number(b.md.slice(0,2))}月${Number(b.md.slice(3))}日</span></span><button class="chip" data-bd="${esc(b.id)}">見る</button></div>`).join('')}
+ <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:8px"><div class="field"><label for="bdname">名前</label><input id="bdname" placeholder="母"></div><div class="field"><label for="bddate">誕生日</label><input id="bddate" type="date"></div></div><div class="btns"><button class="btn pri" data-x="bdadd">追加</button></div><p class="note">名前と誕生日はこのiPhoneの中だけに保存します。</p></div>
+ <div class="card"><span class="lab">カレンダーに入れる</span><p style="margin:4px 0 0;font-size:14px">これから1年の二十四節気・七十二候・行事・星の予定と、誕生日・旅の予定を、iPhoneのカレンダーに取り込めるファイルにします。</p><div class="btns"><button class="btn" data-x="ics">カレンダー用ファイルを作る</button></div></div>
+ <div class="card"><span class="lab">記録のバックアップ</span><p style="margin:4px 0 0;font-size:14px">出会い・お酒の記録・誕生日・写真は、このiPhoneの中にあります。機種変更の前などにファイルに保存してください。${st.lastBackup?`(前回:${jd(st.lastBackup)})`:''}</p><div class="btns"><button class="btn" data-x="backup">ファイルに保存</button><button class="btn" data-x="restore">ファイルから戻す</button></div></div>
+ <p class="note">ふくろう歳時記 ・ 暦:国立天文台の暦要項と同じ方法で計算 / 天気:Open-Meteo.com(CC BY 4.0) / 写真:Wikimedia Commons(各写真のライセンスを表示)</p>`}
+
+/* ========== カレンダー(.ics) ========== */
+function icsEsc(s){return String(s).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n')}
+function makeICS(){const now=new Date(),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//fukurou-saijiki//JP','CALSCALE:GREGORIAN','X-WR-CALNAME:ふくろう歳時記'];
+ const ev=(date,sum,desc,opt={})=>{const d=date.replace(/-/g,'');const e=ymd(addD(pd(date),1)).replace(/-/g,'');L.push('BEGIN:VEVENT','UID:'+uid()+'@fukurou','DTSTAMP:'+now.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+e,'SUMMARY:'+icsEsc(sum));if(desc)L.push('DESCRIPTION:'+icsEsc(desc));if(opt.rrule)L.push(opt.rrule);if(opt.alarm)L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(sum),'TRIGGER:'+opt.alarm,'END:VALARM');L.push('END:VEVENT')};
+ const end=ymd(addD(now,366)),start=ymd(now);
+ for(const k of KOU)if(k.date>=start&&k.date<=end){const q=kouData(k.no);ev(k.date,(k.sekki?`【${k.sekki}】`:'')+q.name,`${q.yomi}。${q.meaning}頃。花:${q.flower.name}`)}
+ for(let d=new Date(now);ymd(d)<=end;d=addD(d,1))for(const e of eventsOn(d))if(e.kind!=='暦')ev(ymd(d),e.name,e.one);
+ for(const s of D.sky.events)if(s.date>=start&&s.date<=end)ev(s.date,'★'+s.name,s.one);
+ for(const b of st.birthdays){const t=nextBirthday(b,now);ev(ymd(t),`${b.name}さんの誕生日`,'ふくろう歳時記で誕生日の花と候を見る',{rrule:'RRULE:FREQ=YEARLY',alarm:'-P7D'})}
+ if(st.trip)ev(st.trip.from,`旅:${st.trip.pref}`,'ふくろう歳時記の旅先モード');
+ L.push('END:VCALENDAR');return L.join('\r\n')}
+async function shareFile(name,text,type){const f=new File([text],name,{type});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return true}}catch(e){if(e&&e.name==='AbortError')return false}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();a.remove();return true}
+async function backup(){const photos={};const ids=[...Object.values(st.met).map(x=>x.pid),...st.drinks.map(x=>x.pid),...st.tree.photos.map(x=>x.pid)].filter(Boolean);
+ for(const id of ids){const b=await getPhoto(id);if(b)photos[id]=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)})}
+ const ok=await shareFile(`fukurou-backup-${ymd(new Date())}.json`,JSON.stringify({app:'fukurou',st,photos}),'application/json');if(ok){st.lastBackup=ymd(new Date());save();toast('バックアップを作りました')}}
+$('#jsonin').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=='fukurou'||!j.st)throw 0;for(const[id,u]of Object.entries(j.photos||{})){const b=await (await fetch(u)).blob();await putPhoto(id,b)}localStorage.setItem(KEY,JSON.stringify(j.st));load();toast('記録を戻しました');closeAll();render()}catch(_){toast('このファイルからは戻せませんでした')}});
+function closeAll(){openStack=[];$('#ov').classList.remove('open');document.body.style.overflow=''}
+
+/* ========== 描画 ========== */
+function render(){document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.v===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ const a=$('#app');a.innerHTML=view==='home'?homeV():view==='koyomi'?koyomiV():view==='sake'?sakeV():view==='trip'?tripV():zukanV();
+ hydrateCommons(a);hydratePhotos(a);if(view==='home')fillWeather()}
+
+/* ========== 操作 ========== */
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-v],[data-x],[data-item],[data-scope],[data-up],[data-bd],[data-bddel],[data-met],[data-metphoto],[data-ask],[data-kou],[data-st],[data-star],[data-log],[data-lgdel],[data-wishdel],[data-tm],[data-tr],[data-place],[data-cand],[data-topic],[data-fav],[data-copy]');if(!t)return;const d=t.dataset;
+ if(d.v){view=d.v;try{localStorage.setItem('fk-view',view)}catch(_){}render();window.scrollTo(0,0);return}
+ if(d.scope){if(d.scope==='local'&&scope==='local'){openOv('設定',settingsHTML());return}scope=d.scope;render();return}
+ if(d.item){openItem(d.item);return}
+ if(d.up){const u=upcoming(new Date(),60).find(x=>x.date===d.up);if(u)openOv('もうすぐ',`<div class="ttl"><small>${jdw(u.date)} ・ あと${u.in}日</small><h1>${esc(u.name)}</h1></div><div class="card"><span class="lab">まずこれだけ</span><p style="margin:4px 0 0;font-size:15px">${esc(u.one||'')}</p></div>${u.more?`<details class="fold" open><summary>もっと知る</summary><div class="in"><p>${esc(u.more)}</p></div></details>`:''}<div class="card"><span class="lab">これからの暦と行事</span>${upcoming(new Date(),30).map(x=>`<div class="row"><span style="width:64px;flex:none;font-weight:700">${jd(x.date)}</span><span style="font-size:14px"><b>${esc(x.name)}</b> ${esc(x.one||'')}</span></div>`).join('')}</div>`);return}
+ if(d.bd){const b=st.birthdays.find(x=>x.id===d.bd);if(b)openOv('誕生日',birthdayHTML(b));return}
+ if(d.bddel){st.birthdays=st.birthdays.filter(x=>x.id!==d.bddel);save();toast('消しました');closeAll();render();return}
+ if(d.met){const id=d.met;if(st.met[id]){delete st.met[id];toast('出会いを取り消しました')}else{let item;if(id.startsWith('place:')){const p=D.places.find(x=>'place:'+x.id===id);item={cat:'place',lab:'おでかけ',name:p.name,id}}else{const i=findItem(id);item=i?{cat:i.cat,lab:i.lab,name:i.name,yomi:i.yomi,one:i.one,hk:i.hk,q:i.q,data:i.data}:null}st.met[id]={date:ymd(new Date()),item};toast('図鑑に加えました')}save();const top=openStack.pop();if(top){if(id.startsWith('place:'))openOv(top[0],placeHTML(D.places.find(x=>'place:'+x.id===id)));else{const i=findItem(id)||metItem(id);if(i)openOv(top[0],detailHTML(i));else closeOv()}}return}
+ if(d.metphoto){pickPhoto(pid=>{if(st.met[d.metphoto]){st.met[d.metphoto].pid=pid;save();const i=findItem(d.metphoto)||metItem(d.metphoto);openStack.pop();openOv('くわしく',detailHTML(i));toast('写真を残しました')}});return}
+ if(d.ask){const i=findItem(d.ask)||metItem(d.ask);if(i)ask(i);return}
+ if(d.kou){openOv('七十二候',kouHTML(+d.kou));return}
+ if(d.st){sakeType=d.st;render();return}
+ if(d.star){const n=+d.star;logDraft.rating=n;document.querySelectorAll('#lgstars button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.star<=n));return}
+ if(d.log){const x=st.drinks.find(y=>y.id===d.log);if(x)openOv('お酒の記録',logForm(x));return}
+ if(d.lgdel){st.drinks=st.drinks.filter(x=>x.id!==d.lgdel);save();closeAll();render();toast('消しました');return}
+ if(d.wishdel){st.wish=st.wish.filter(x=>x.id!==d.wishdel);save();render();return}
+ if(d.tm){tripMonth=+d.tm;render();return}if(d.tr){tripRegion=d.tr;render();return}
+ if(d.place){const p=D.places.find(x=>x.id===d.place);if(p)openOv('おでかけ',placeHTML(p));return}
+ if(d.cand){const i=st.cands.indexOf(d.cand);if(i>=0)st.cands.splice(i,1);else st.cands.push(d.cand);save();toast(i>=0?'旅の候補から外しました':'旅の候補に追加しました');openStack.pop();openOv('おでかけ',placeHTML(D.places.find(x=>x.id===d.cand)));return}
+ if(d.topic){st.cfg.topics[d.topic]=st.cfg.topics[d.topic]===0?1:0;save();t.setAttribute('aria-pressed',st.cfg.topics[d.topic]!==0);return}
+ if(d.fav){const s=new Set(st.cfg.fav);s.has(d.fav)?s.delete(d.fav):s.add(d.fav);st.cfg.fav=[...s];save();t.setAttribute('aria-pressed',s.has(d.fav));return}
+ if(d.copy){try{await navigator.clipboard.writeText(d.copy);toast('コピーしました')}catch(_){toast('コピーできませんでした')}return}
+ const x=d.x;
+ if(x==='close')closeOv();
+ else if(x==='doorclose'){$('#door').classList.remove('open');document.body.style.overflow=''}
+ else if(x==='settings')openOv('設定',settingsHTML());
+ else if(x==='week'){const w=await weather(pref(activeRegion()));if(w)openOv('1週間の天気',`<div class="card">${w.time.map((s,i)=>`<div class="row" style="align-items:center">${wxIcon(w.weather_code[i],34)}<span style="width:84px;font-weight:700">${jdw(s)}</span><span><span class="hot">${Math.round(w.temperature_2m_max[i])}℃</span> / <span class="cold">${Math.round(w.temperature_2m_min[i])}℃</span> ・ 降水${w.precipitation_probability_max[i]}%</span></div>`).join('')}</div><p class="note">天気:Open-Meteo.com(CC BY 4.0)。気象警報は含みません。</p>`)}
+ else if(x==='savecond'){for(const[k,id]of[['rain','crain'],['hot','chot'],['cold','ccold'],['drop','cdrop']]){const v=Number($('#'+id).value);if(Number.isFinite(v))st.cfg[k]=v}save();toast('保存しました')}
+ else if(x==='geo'){if(!navigator.geolocation){toast('位置情報が使えません');return}navigator.geolocation.getCurrentPosition(p=>{let b=null,bd=1e9;for(const q of D.prefs){const dd=(q.lat-p.coords.latitude)**2+(q.lon-p.coords.longitude)**2;if(dd<bd){bd=dd;b=q}}st.region=b.name;save();toast(b.name+'にしました');closeAll();render()},()=>toast('現在地を取得できませんでした'))}
+ else if(x==='bdadd'){const n=$('#bdname').value.trim(),dt=$('#bddate').value;if(!n||!dt){toast('名前と誕生日を入れてください');return}st.birthdays.push({id:uid(),name:n,md:dt.slice(5)});save();toast('登録しました');closeAll();openOv('設定',settingsHTML())}
+ else if(x==='bdshare'){const m=$('#bdmsg').textContent;try{if(navigator.share)await navigator.share({text:m});else{await navigator.clipboard.writeText(m);toast('コピーしました')}}catch(_){}}
+ else if(x==='ics'){await shareFile('fukurou-saijiki.ics',makeICS(),'text/calendar');}
+ else if(x==='backup')backup();
+ else if(x==='restore'){$('#jsonin').value='';$('#jsonin').click()}
+ else if(x==='addlog')openOv('お酒の記録',logForm());
+ else if(x==='lgphoto')pickPhoto(pid=>{logDraft.pid=pid;$('#lgph').innerHTML=`<div class="hero" style="height:180px" data-pid="${esc(pid)}"></div>`;hydratePhotos($('#lgph'))});
+ else if(x==='lgsave'){const n=$('#lgname').value.trim();if(!n){toast('お酒の名前を入れてください');return}const r={...logDraft,name:n,type:$('#lgtype').value,memo:$('#lgmemo').value.trim(),food:$('#lgfood').value.trim(),place:$('#lgplace').value.trim(),pref:$('#lgpref').value,date:$('#lgdate').value||ymd(new Date())};if(!r.id){r.id=uid();st.drinks.push(r)}else st.drinks=st.drinks.map(y=>y.id===r.id?r:y);save();toast('記録しました');closeAll();render()}
+ else if(x==='addwish'){openOv('飲みたいリスト',`<div class="field"><label for="wname">お酒の名前</label><input id="wname" placeholder="気になる銘柄"></div><div class="field"><label for="wmemo">メモ</label><input id="wmemo" placeholder="どこで知ったか など"></div><div class="btns"><button class="btn pri" data-x="wsave">追加する</button></div>`)}
+ else if(x==='wsave'){const n=$('#wname').value.trim();if(!n)return;st.wish.push({id:uid(),name:n,memo:$('#wmemo').value.trim()});save();closeAll();render()}
+ else if(x==='tripstart'){const tr={pref:$('#tpref').value,from:$('#tfrom').value,to:$('#tto').value};if(!tr.from||!tr.to||tr.to<tr.from){toast('日程を確かめてください');return}st.trip=tr;save();render();openOv('旅先モード',tripHTML(tr));fillTripWx(tr)}
+ else if(x==='tripview'){openOv('旅先モード',tripHTML(st.trip));fillTripWx(st.trip)}
+ else if(x==='tripend'){st.trip=null;save();render();toast('旅先モードを終えました')}
+ else if(x==='tripask'){const tr=st.trip;const q=`あなたは日本の季節の文化と旅にくわしい案内人です。${tr.pref}へ${jd(tr.from)}から${jd(tr.to)}まで旅行します。この時期ならではの花・旬の味・地酒(とくに焼酎とウイスキーが好きです)・行事や祭り・歴史のある場所を、日程の目安とあわせて提案してください。開催日などは年によって変わるので、確かめるべき点も書いてください。`;try{navigator.clipboard.writeText(q).catch(()=>{})}catch(_){}window.open('https://claude.ai/new?q='+encodeURIComponent(q),'_blank','noopener')}
+ else if(x==='treeset'){const n=$('#treename').value.trim();if(!n)return;st.tree.name=n;save();render()}
+ else if(x==='treephoto')pickPhoto(pid=>{const k=kouData(kouAt(new Date()).no);st.tree.photos.push({pid,date:ymd(new Date()),kou:k.name});save();render();toast('今日の一枚を残しました')});
+});
+document.addEventListener('change',e=>{if(e.target.id==='sregion'){st.region=e.target.value;save();toast(st.region+'にしました')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('open'))closeOv()});
+
+/* ========== 読み込み ========== */
+async function getJSON(p){const r=await fetch(p+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(p);return r.json()}
+async function boot(first){try{const [cal,kou,days,sky,drinks,places,prefs,months]=await Promise.all(['calendar','kou','days','sky','drinks','places','prefs','months'].map(n=>getJSON(`data/${n}.json`)));
+  D={cal,kou,days,sky,drinks,places,prefs,months};KOU=cal.kou;MOON=cal.moon;LUNAR=cal.lunarMonths;if(!openStack.length)render();if(first)maybeDoor()}
+ catch(e){if(first)$('#app').innerHTML='<div class="empty" style="padding-top:30vh">データを読み込めませんでした。電波の良い場所で開き直してください。</div>'}}
+load();boot(true);
+let lastDay=ymd(new Date());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const n=ymd(new Date());if(n!==lastDay){lastDay=n;boot(true)}else if(view==='home'&&!openStack.length)fillWeather()}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
