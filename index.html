@@ -145,7 +145,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2000)}
 
 let D={},view='home',scope='local',st=defState(),openStack=[];
-function defState(){return {v:VER,region:'宮崎県',met:{},drinks:[],wish:[],cands:[],birthdays:[],seen:{},tree:{name:'',photos:[]},trip:null,
+function defState(){return {v:VER,region:'宮崎県',met:{},drinks:[],wish:[],cands:[],birthdays:[],seen:{},tree:{name:'',photos:[]},trip:null,place:null,visits:[],quiz:{},
  cfg:{topics:{flower:1,food:1,sky:1,history:1,drink:1,event:1},rain:50,hot:33,cold:0,drop:5,fav:['焼酎','ウイスキー']},lastBackup:''}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');const b=defState();st={...b,...d,cfg:{...b.cfg,...(d.cfg||{}),topics:{...b.cfg.topics,...((d.cfg||{}).topics||{})}},tree:{...b.tree,...(d.tree||{})}}}catch(_){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){toast('保存できませんでした(容量がいっぱいかもしれません)')}}
@@ -181,9 +181,12 @@ const ICON={
  history:`<svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 40 H50 V44 H6 Z" fill="#8b6b4a"/><path d="M16 40 V20 L28 12 L40 20 V40" fill="#c9a26b"/><path d="M24 40 V30 H32 V40" fill="#6f5136"/></svg>`,
  drink:`<svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true"><path d="M16 22 H40 L37 48 H19 Z" fill="#e8d6b8"/><path d="M22 18 C20 12 26 10 24 4 M30 18 C28 12 34 10 32 4" stroke="#b9a68a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
  event:`<svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true"><rect x="12" y="20" width="32" height="22" rx="4" fill="#f2c4b0"/><path d="M20 20 V14 M36 20 V14" stroke="#b4533a" stroke-width="3" stroke-linecap="round"/><path d="M18 30 H38 M18 35 H32" stroke="#b4533a" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+ tree:`<svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 6 C40 6 46 18 42 28 C48 34 42 44 32 42 L30 42 L30 50 L26 50 L26 42 C14 44 8 34 14 28 C10 18 16 6 28 6 Z" fill="#7fae86"/><rect x="26" y="40" width="4" height="10" fill="#8b6b4a"/></svg>`,
+ veg:`<svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true"><path d="M20 20 L44 44 C40 48 30 46 24 40 C18 34 16 24 20 20 Z" fill="#e8894b"/><path d="M20 20 C14 12 16 8 22 10 M20 20 C12 18 10 14 14 12 M20 20 C22 12 28 12 26 16" stroke="#5d9a5f" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+ fruit:`<svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="32" r="16" fill="#f2a33a"/><path d="M28 16 C28 10 32 8 36 8" stroke="#6b8f4e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 14 C36 10 42 12 42 16 C36 18 32 16 30 14 Z" fill="#7fae86"/></svg>`,
  place:`<svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true"><path d="M8 44 L22 22 L30 32 L36 24 L48 44 Z" fill="#9cc7a4"/><circle cx="40" cy="14" r="5" fill="#f2c230"/></svg>`
 };
-const BG={flower:'#fbe9ea',food:'#e3ebf3',sky:'#22294a',history:'#f1e6d6',drink:'#f5ead9',event:'#fbe9e2',place:'#e6efe4'};
+const BG={tree:'#e6efe4',veg:'#fdeee2',fruit:'#fff1d6',flower:'#fbe9ea',food:'#e3ebf3',sky:'#22294a',history:'#f1e6d6',drink:'#f5ead9',event:'#fbe9e2',place:'#e6efe4'};
 function moonSVG(age,size=56){const f=((age%29.53)+29.53)%29.53/29.53;const r=size/2-3,c=size/2;const lit='#f6e7b4',dark='#3a4166';
  const k=Math.cos(f*2*Math.PI);const rx=Math.abs(k)*r;const waxing=f<.5;
  const sweepOuter=waxing?1:0;const term=k>0?(waxing?0:1):(waxing?1:0);
@@ -220,7 +223,7 @@ function upcoming(from,days){const out=[];for(let i=1;i<=days;i++){const d=addD(
 const pref=n=>D.prefs.find(p=>p.name===n)||D.prefs.find(p=>p.name==='東京都');
 function activeRegion(){const t=st.trip;const now=ymd(new Date());if(t&&t.from<=now&&now<=t.to)return t.pref;return st.region}
 let wx={};
-async function weather(p){const key='fk-wx-'+p.name;try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<3600e3)return c.d}catch(_){}
+async function weather(p){const key='fk-wx-'+p.lat.toFixed(3)+','+p.lon.toFixed(3);try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<3600e3)return c.d}catch(_){}
  try{const u=`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=7`;const j=await (await fetch(u)).json();if(!j.daily)throw 0;localStorage.setItem(key,JSON.stringify({t:Date.now(),d:j.daily}));return j.daily}catch(_){return null}}
 function wxAdvice(w){if(!w)return '';const t=1;const rp=w.precipitation_probability_max[t],mx=w.temperature_2m_max[t],mn=w.temperature_2m_min[t],dmx=mx-w.temperature_2m_max[0];const c=st.cfg,msg=[];
  if(rp>=c.rain)msg.push(`あしたは降水確率${rp}%。傘を忘れずにな`);if(mx>=c.hot)msg.push(`あしたは${Math.round(mx)}℃まで上がる。水分をしっかりとるんじゃぞ`);if(mn<=c.cold)msg.push(`あしたの朝は${Math.round(mn)}℃まで冷え込む。暖かくしてな`);else if(dmx<=-c.drop)msg.push(`あしたは今日より${Math.round(-dmx)}℃も寒くなる。上着を一枚多めにな`);
@@ -248,7 +251,7 @@ function header(){const d=new Date(),lu=lunarAt(d),age=moonAge(d);const r=active
  return `<div class="top"><div><div class="d">${d.getMonth()+1}月${d.getDate()}日 ${WD[d.getDay()]}ようび</div><div class="s">${lu?`旧暦${lu.leap?'閏':''}${lu.month}月${lu.day}日 ・ ${moonName(lu.day)}`:''}</div></div>
  <div class="seg" role="group" aria-label="地域"><button data-scope="local" aria-pressed="${scope==='local'}">${esc(travel?'旅先 ':'')}${esc(r.replace(/(都|府|県)$/,''))} ▾</button><button data-scope="all" aria-pressed="${scope==='all'}">全国</button></div></div>`}
 function homeV(){const d=new Date(),k=kouAt(d);if(!k)return '<div class="empty">暦のデータがこの日付に対応していません。</div>';const kd=kouData(k.no);
- const letter=kd.letter||`今は${k.sekki?'':''}七十二候の「${kd.name}(${kd.yomi})」。${kd.meaning}頃じゃ。`;
+ const letter=owlToday(d,k,kd);
  const items=todayItems(d);const r=activeRegion(),p=pref(r);
  const up=upcoming(d,40);const big=up.find(x=>x.kind==='暦'&&['冬至','夏至','春分','秋分','立春','立夏','立秋','立冬','大寒'].includes(x.name))||up.find(x=>x.kind!=='星')||up[0];
  const bd=birthdaysSoon(d);const m=d.getMonth()+1;
@@ -257,11 +260,16 @@ function homeV(){const d=new Date(),k=kouAt(d);if(!k)return '<div class="empty">
  const go=goNow(d);
  return `<div class="wrap">${header()}
  <div class="owl">${OWL(84)}<div class="bubble"><small>フクロウ先生の きょうの一言</small><p>${esc(letter)}</p></div></div>
- <div class="card" id="wxcard"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="lab" style="color:#5b6f86">てんき ・ ${esc(r)}</span><span class="note">Open-Meteo</span></div><div class="note" id="wxmsg" style="padding:8px 0">天気を読み込み中…</div></div>
+ ${hibiHTML(d)}
+ <div class="card" id="wxcard"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="lab" style="color:#5b6f86">てんき ・ ${esc(wxPlace().name)}</span><span class="note">Open-Meteo</span></div><div class="note" id="wxmsg" style="padding:8px 0">天気を読み込み中…</div></div>
+ ${pickupHTML(d)}
  <div class="sec"><h2>きょうの${items.length}つ</h2><span>押すとくわしく</span></div>
  <div class="grid2">${items.map(tile).join('')}</div>
+ ${quizHTML(d)}
  ${big?`<button class="cd" data-up="${esc(big.date)}"><div><small>もうすぐ ・ ${jdw(big.date)}</small><b>${esc(big.name)}まで あと${big.in}日</b><small>${esc(big.one||'')}</small></div>${ICON.event}</button>`:''}
  ${bd.length?bd.map(b=>`<button class="cd" style="background:#fff;border:2px solid var(--line)" data-bd="${esc(b.id)}"><div><small>たいせつな人の たんじょうび</small><b>${esc(b.name)}さん${b.in===0?' きょうが誕生日':`まで あと${b.in}日`}</b><small>誕生日の花と花言葉、その日の候を見る ›</small></div><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="16" width="24" height="18" rx="3" fill="#f2c4b0"/><rect x="8" y="12" width="24" height="6" rx="2" fill="#b4533a"/><path d="M20 12v22" stroke="#fff6e8" stroke-width="3"/></svg></button>`).join(''):''}
+ ${seasonalHTML(d)}
+ ${wordsHTML(d)}
  <div class="sec"><h2>フクロウ先生の 小さな教室</h2></div>
  <div class="list">${classroom(d,k,kd)}</div>
  ${loc.length||locRegion.length?`<div class="sec"><h2>${scope==='local'?esc(r.replace(/(都|府|県)$/,''))+'の きせつ':'全国の きせつ'}</h2><span>${m}月</span></div><div class="list">${(loc.length?loc:locRegion).slice(0,6).map(placeRow).join('')}</div>${!loc.length&&locRegion.length?`<p class="note">${esc(r)}の話題はまだ少ないので、${esc(p.region)}の話題を出しています。</p>`:''}`:''}
@@ -279,13 +287,13 @@ function classroom(d,k,kd){const rows=[];const nx=k.next?kouData(k.next.no):null
 function placeRow(x){const m=st.cands.includes(x.id);return `<button class="li" data-place="${esc(x.id)}"><span class="th" style="background:${BG.place}" data-q="${esc(x.name)}">${ICON.place}</span><span style="flex:1"><small>${esc(x.pref)} ・ ${esc(x.cat)} ・ ${monthsText(x.months)}${m?' ・ 旅の候補':''}</small><b>${esc(x.name)}</b><small>${esc(x.one)}</small></span></button>`}
 const monthsText=ms=>ms.length===12?'通年':ms.length>1&&ms.every((v,i)=>i===0||v===ms[i-1]+1)?`${ms[0]}〜${ms[ms.length-1]}月`:ms.map(x=>x+'月').join('・');
 function goNow(d){const m=d.getMonth()+1,n=m%12+1;return st.cands.map(id=>D.places.find(p=>p.id===id)).filter(p=>p&&p.months.length<12&&(p.months.includes(m)||p.months.includes(n)))}
-async function fillWeather(){const el=$('#wxcard');if(!el)return;const p=pref(activeRegion());const w=await weather(p);if(!$('#wxcard'))return;
+async function fillWeather(){const el=$('#wxcard');if(!el)return;const p=wxPlace();const w=await weather(p);if(!$('#wxcard'))return;
  if(!w){$('#wxmsg').textContent='天気を読み込めませんでした。電波の良い場所で開き直してください。';return}
  const day=(i,l)=>`<div>${wxIcon(w.weather_code[i])}<span><small>${l} ${wxName(w.weather_code[i])}</small><b><span class="hot">${Math.round(w.temperature_2m_max[i])}℃</span> / <span class="cold">${Math.round(w.temperature_2m_min[i])}℃</span></b><small>降水 ${w.precipitation_probability_max[i]??'-'}%</small></span></div>`;
  $('#wxcard').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="lab" style="color:#5b6f86">てんき ・ ${esc(p.name)}</span><button class="chip" data-x="week" style="min-height:30px;padding:2px 10px;font-size:12px">1週間</button></div><div class="wx">${day(0,'きょう')}${day(1,'あした')}</div><div class="warn">${esc(wxAdvice(w))}</div>`}
 
 /* ========== 詳細 ========== */
-function findItem(id){const d=new Date();for(const i of todayItems(d))if(i.id===id)return i;return null}
+function findItem(id){if(id.startsWith('sea:')){const x=D.seasonal.find(y=>'sea:'+y.id===id);return x?seaItem(x):null}const d=new Date();for(const i of todayItems(d))if(i.id===id)return i;return null}
 function openOv(title,html){openStack.push([title,html]);$('#ovt').textContent=title;$('#ovb').innerHTML=html;$('#ov').classList.add('open');$('#ov').scrollTop=0;document.body.style.overflow='hidden';hydrateCommons($('#ovb'));hydratePhotos($('#ovb'))}
 function closeOv(){openStack.pop();if(openStack.length){const[t,h]=openStack.pop();openOv(t,h);return}$('#ov').classList.remove('open');document.body.style.overflow='';render()}
 const foldHTML=(title,pairs)=>pairs&&pairs.length?`<details class="fold"><summary>${esc(title)}</summary><div class="in">${pairs.map(([h,t])=>`<p><b>${esc(h)}</b><br>${esc(t)}</p>`).join('')}</div></details>`:'';
@@ -294,6 +302,7 @@ function detailHTML(i){const x=i.data||{};const det=x.detail||x;const one=Array.
  return `<div class="hero" style="background:${BG[i.cat]}" ${i.q?`data-q="${esc(i.q)}"`:''}>${i.cat==='sky'&&i.moon!==undefined?moonSVG(i.moon,120):ICON[i.cat].replace(/width="54" height="54"/,'width="110" height="110"')}</div>${i.q?`<div class="credit" data-for="${esc(i.q)}"></div>`:''}
  <div class="ttl"><small>${esc(i.lab)}</small><h1>${esc(i.name)}</h1>${i.yomi?`<span>${esc(i.yomi)}</span>`:''}${x.year?`<span>${x.year}年 ・ ${esc(x.era)}</span>`:''}</div>
  ${i.hk?`<div class="hkbox"><span class="lab" style="color:var(--accd)">花言葉</span><div class="pills">${i.hk.map(h=>`<span>${esc(h)}</span>`).join('')}</div><p class="note" style="margin:8px 0 0">花言葉は本やサイトによって違うので、代表的なものを載せています。</p></div>`:''}
+ ${i.months?`<div class="card"><span class="lab">見頃・旬の月</span><div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin-top:6px">${Array.from({length:12},(_,k)=>`<div style="text-align:center;font-size:10.5px;color:var(--sub)"><i style="display:block;height:10px;border-radius:3px;margin-bottom:2px;background:${i.months.includes(k+1)?(k===new Date().getMonth()?'#b4533a':'#e7b98a'):'#f6ecdd'}"></i>${k+1}</div>`).join('')}</div></div>`:''}
  <div class="card"><span class="lab">まずこれだけ</span><ul class="pt">${(one.length?one:[i.one]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
  ${det.more&&!Array.isArray(det.more)?`<details class="fold" open><summary>もっと知る</summary><div class="in"><p>${esc(det.more)}</p></div></details>`:foldHTML('もっと知る',det.more)}
  ${foldHTML('深掘り',det.deep)}
@@ -436,10 +445,10 @@ const SEASON=d=>{const m=pd(d).getMonth()+1;return m>=3&&m<=5?'春':m>=6&&m<=8?'
 function zukanV(){const d=new Date();const ms=Object.entries(st.met).map(([id,v])=>({id,...v})).sort((a,b)=>b.date.localeCompare(a.date));
  const by={春:0,夏:0,秋:0,冬:0};ms.forEach(x=>by[SEASON(x.date)]++);
  const ago=ms.filter(x=>{const t=pd(x.date);return t.getFullYear()<d.getFullYear()&&Math.abs(diffD(new Date(d.getFullYear(),t.getMonth(),t.getDate()),d))<=3});
- const m=d.getMonth()+1,thisM=ms.filter(x=>x.date.startsWith(ymd(d).slice(0,7)));const cnt=c=>thisM.filter(x=>x.id.startsWith(c+':')).length;
+ const m=d.getMonth()+1,thisM=ms.filter(x=>x.date.startsWith(ymd(d).slice(0,7)));const CC={flower:['flower'],food:['food','veg','fruit'],sky:['sky'],event:['event']};const cnt=c=>thisM.filter(x=>CC[c].includes(x.item?.cat)).length;
  const odai=[['今月の花に3つ出会う',cnt('flower'),3],['旬の食べものを3つ味わう',cnt('food'),3],['夜空の出来事を1つ見る',cnt('sky'),1],['お酒を2杯記録する',st.drinks.filter(x=>x.date.startsWith(ymd(d).slice(0,7))).length,2],['行事を1つ楽しむ',cnt('event'),1]];
  const total=ms.length,prefs=new Set(st.drinks.map(x=>x.pref).filter(Boolean)).size;
- const badges=[['はじめの一歩',total>=1],['十の出会い',total>=10],['五十の出会い',total>=50],['百の出会い',total>=100],['四季をめぐる',Object.values(by).every(v=>v>0)],['お題名人',odai.every(o=>o[1]>=o[2])],['酒どころ巡り',prefs>=5],['わたしの一本',st.tree.photos.length>=4]];
+ const badges=[['はじめの一歩',total>=1],['十の出会い',total>=10],['五十の出会い',total>=50],['百の出会い',total>=100],['四季をめぐる',Object.values(by).every(v=>v>0)],['お題名人',odai.every(o=>o[1]>=o[2])],['酒どころ巡り',prefs>=5],['わたしの一本',st.tree.photos.length>=4],['7日連続でひらく',streak(st.visits||[])>=7],['30日連続でひらく',streak(st.visits||[])>=30],['一問十問',Object.values(st.quiz||{}).filter(x=>x.ok).length>=10]];
  return `<div class="wrap"><div class="top"><div><div class="d">ずかん</div><div class="s">出会った季節が、ここに集まります</div></div><button class="ib" data-x="settings" aria-label="設定"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg></button></div>
  <div class="grid2" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px">${Object.entries(by).map(([s,n])=>`<div class="card" style="margin:0;padding:10px;text-align:center${SEASON(ymd(d))===s?';border-color:var(--acc)':''}"><div class="note">${s}</div><div style="font-size:20px;font-weight:900">${n}</div></div>`).join('')}</div>
  <div class="sec"><h2>${m}月のお題</h2></div><div class="list">${odai.map(([t,n,g])=>`<div class="row" style="align-items:center"><span style="flex:1;font-size:14px;font-weight:700">${t}</span><span style="width:90px"><div class="prog"><i style="width:${Math.min(100,n/g*100)}%"></i></div></span><span class="note" style="width:40px;text-align:right">${Math.min(n,g)}/${g}</span></div>`).join('')}</div>
@@ -452,9 +461,13 @@ function zukanV(){const d=new Date();const ms=Object.entries(st.met).map(([id,v]
 function metTile(x){return `<button class="m" data-item="${esc(x.id)}"><div class="p" style="background:${BG[x.item?.cat]||'#f3e3c9'}" ${x.pid?`data-pid="${esc(x.pid)}"`:''}>${x.pid?'':(ICON[x.item?.cat]||'')}</div><div class="t">${esc(x.item?.name||'')}<small>${jd(x.date)}</small></div></button>`}
 
 /* ========== 設定 ========== */
-function settingsHTML(){const c=st.cfg,p=pref(st.region);const T={flower:'はな',food:'しゅんの たべもの',sky:'ほし',history:'れきし',drink:'おさけ',event:'ぎょうじ'};
+function settingsHTML(){const c=st.cfg,p=wxPlace();const T={flower:'はな',food:'しゅんの たべもの',sky:'ほし',history:'れきし',drink:'おさけ',event:'ぎょうじ'};
  const owm=`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=2`;
- return `<div class="card"><span class="lab">地元にする地域</span><div class="field"><label for="sregion">都道府県</label><select id="sregion">${D.prefs.map(x=>`<option${x.name===st.region?' selected':''}>${x.name}</option>`).join('')}</select></div><div class="btns"><button class="btn" data-x="geo">現在地から選ぶ</button></div></div>
+ const wp=wxPlace();
+ return `<div class="card"><span class="lab">天気の地点(市町村)</span><p style="margin:4px 0 0;font-size:14.5px;font-weight:900">${esc(wp.name)}</p>
+ <div class="field"><label for="plq">市町村名で探す</label><div style="display:flex;gap:8px"><input id="plq" style="flex:1" placeholder="都城、延岡、日南 など" enterkeyhint="search"><button class="btn sm pri" data-x="plsearch" style="min-height:46px">探す</button></div></div>
+ <div id="plres"></div><div class="btns"><button class="btn sm" data-x="plgeo">現在地にする</button>${st.place?'<button class="btn sm" data-x="plclear">県庁所在地に戻す</button>':''}</div></div>
+ <div class="card"><span class="lab">地元にする地域</span><div class="field"><label for="sregion">都道府県</label><select id="sregion">${D.prefs.map(x=>`<option${x.name===st.region?' selected':''}>${x.name}</option>`).join('')}</select></div><div class="btns"><button class="btn" data-x="geo">現在地から選ぶ</button></div></div>
  <div class="card"><span class="lab">ホームに出すトピック</span><div class="chips" style="margin-top:6px">${Object.entries(T).map(([k,v])=>`<button class="chip" data-topic="${k}" aria-pressed="${c.topics[k]!==0}" style="border:2px solid var(--line)">${v}</button>`).join('')}</div></div>
  <div class="card"><span class="lab">お気に入りのお酒</span><div class="chips" style="margin-top:6px">${['焼酎','ウイスキー','日本酒','ワイン','その他'].map(t=>`<button class="chip" data-fav="${t}" aria-pressed="${c.fav.includes(t)}" style="border:2px solid var(--line)">${t}</button>`).join('')}</div></div>
  <div class="card"><span class="lab">天気で知らせる条件</span><p class="note" style="margin:2px 0 0">ホームの一言と、ショートカットの通知に使います。</p>
@@ -486,13 +499,73 @@ async function backup(){const photos={};const ids=[...Object.values(st.met).map(
 $('#jsonin').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=='fukurou'||!j.st)throw 0;for(const[id,u]of Object.entries(j.photos||{})){const b=await (await fetch(u)).blob();await putPhoto(id,b)}localStorage.setItem(KEY,JSON.stringify(j.st));load();toast('記録を戻しました');closeAll();render()}catch(_){toast('このファイルからは戻せませんでした')}});
 function closeAll(){openStack=[];$('#ov').classList.remove('open');document.body.style.overflow=''}
 
+/* ========== 毎日変わるもの ========== */
+const ROKUYO=[['大安','何をするにも良い日'],['赤口','正午ごろだけ吉とされる日'],['先勝','午前が吉、午後は凶とされる日'],['友引','慶事に良いとされる日'],['先負','午前は控えめ、午後は吉とされる日'],['仏滅','物事を控えめにするとされる日']];
+function rokuyo(d){const lu=lunarAt(d);return lu?ROKUYO[(lu.month+lu.day)%6]:null}
+function kanshi(d){const j=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)+2440588;const i=((j+49)%60+60)%60;const s='甲乙丙丁戊己庚辛壬癸'[i%10],b='子丑寅卯辰巳午未申酉戌亥'[i%12];
+ const note=i===0?'甲子の日。六十日に一度めぐる、干支の始まりの日とされる':i===5?'己巳の日。六十日に一度の、弁財天の縁日とされる日':b==='巳'?'巳の日。弁財天の縁日とされる':b==='寅'?'寅の日。「千里行って千里帰る」虎にちなみ、旅立ちや金運に良いとされる':'';return {name:s+b,note}}
+function seedRand(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return ()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
+const pickR=(r,a)=>a[Math.floor(r()*a.length)];
+function shuffleR(r,a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function seasonOf(d){if(d.getMonth()===0&&d.getDate()<=7)return '新年';const s=sekkiAt(d)?.sekki;const L=['立春','雨水','啓蟄','春分','清明','穀雨','立夏','小満','芒種','夏至','小暑','大暑','立秋','処暑','白露','秋分','寒露','霜降','立冬','小雪','大雪','冬至','小寒','大寒'];const i=L.indexOf(s);return i<0?'冬':['春','夏','秋','冬'][Math.floor(i/6)]}
+function seasonalNow(d,cat){const m=d.getMonth()+1;return D.seasonal.filter(x=>x.months.includes(m)&&(!cat||x.cat===cat))}
+function pickup(d){const r=seedRand('pick'+ymd(d));const cats=['flower','fish','tree','veg','fruit','flower','veg'];const c=cats[Math.floor(diffD(new Date(2026,0,1),d)%cats.length+cats.length)%cats.length];const a=seasonalNow(d,c);return a.length?pickR(r,a):pickR(r,seasonalNow(d))}
+function dailyWords(d){const r=seedRand('words'+ymd(d)),s=seasonOf(d),ss=s==='新年'?['新年','冬']:[s];const k=D.daily.kigo.filter(x=>ss.includes(x.season)),u=D.daily.ku.filter(x=>ss.includes(x.season)),c=D.daily.iro.filter(x=>x.season===(s==='新年'?'冬':s));return {kigo:k.length?pickR(r,k):null,ku:u.length?pickR(r,u):null,iro:c.length?pickR(r,c):null,season:s}}
+const SCAT={flower:['flower','はな'],tree:['tree','き'],veg:['veg','やさい'],fish:['food','さかな・かい'],fruit:['fruit','くだもの']};
+function seaItem(x){const[c,l]=SCAT[x.cat];const m=x.months;return {cat:c,lab:l,name:x.name,yomi:x.yomi,one:x.one,hk:x.hanakotoba,q:x.q,months:m,data:{one:[x.one]},id:'sea:'+x.id}}
+function quiz(d){const s=ymd(d),r=seedRand('quiz'+s),m=d.getMonth()+1,n=Math.floor(diffD(new Date(2026,0,1),d));const t=((n%6)+6)%6;let q,ans,opts,exp;
+ const fl=D.seasonal.filter(x=>x.hanakotoba);
+ if(t===0){const a=pickR(r,seasonalNow(d,'flower').filter(x=>x.hanakotoba).concat(fl).slice(0,40));const h=a.hanakotoba[0];q=`花言葉が「${h}」の花はどれ?`;ans=a.name;opts=[a.name,...shuffleR(r,fl.filter(x=>x.name!==a.name&&!x.hanakotoba.includes(h))).slice(0,3).map(x=>x.name)];exp=`${a.name}(${a.yomi})。${a.one}。`}
+ else if(t===1){const k=kouAt(d);const no=((k.no-1+Math.floor(r()*12))%72)+1;const a=kouData(no);q=`七十二候「${a.name}」の読み方は?`;ans=a.yomi;opts=[a.yomi,...shuffleR(r,D.kou.filter(x=>x.no!==no)).slice(0,3).map(x=>x.yomi)];exp=`「${a.name}」は${a.sekki}の${a.phase}。${a.meaning}頃。`}
+ else if(t===2){const near=x=>x.months.some(v=>Math.abs(((v-m+18)%12)-6)<=1);const now=D.seasonal.filter(x=>['veg','fish','fruit'].includes(x.cat)&&x.months.includes(m));const not=D.seasonal.filter(x=>['veg','fish','fruit'].includes(x.cat)&&!near(x));const a=pickR(r,now);q=`いま(${m}月)が旬なのはどれ?`;ans=a.name;opts=[a.name,...shuffleR(r,not).slice(0,3).map(x=>x.name)];exp=`${a.name}は${monthsText(a.months)}が旬。${a.one}。`}
+ else if(t===3){const a=pickR(r,D.months);q=`和風月名「${a.name}」は何月?`;ans=a.month+'月';opts=[ans,...shuffleR(r,D.months.filter(x=>x.month!==a.month)).slice(0,3).map(x=>x.month+'月')];exp=`${a.name}(${a.yomi})。${a.origin}。`}
+ else if(t===4){const k=kouAt(d);const no=((k.no-1+Math.floor(r()*9))%72)+1;const a=kouData(no);q=`七十二候「${a.name}(${a.yomi})」の意味は?`;ans=a.meaning;opts=[a.meaning,...shuffleR(r,D.kou.filter(x=>x.no!==no&&x.sekki!==a.sekki)).slice(0,3).map(x=>x.meaning)];exp=`${a.sekki}の${a.phase}。`}
+ else{const a=pickR(r,D.daily.kigo);q=`「${a.name}(${a.yomi})」はどの季節の季語?`;ans=a.season;opts=shuffleR(r,['春','夏','秋','冬','新年'].filter(x=>x!==a.season)).slice(0,3);opts.unshift(a.season);exp=`${a.one}。`}
+ return {q,ans,opts:shuffleR(r,opts),exp}}
+function streak(days){const set=new Set(days);let n=0,d=new Date();if(!set.has(ymd(d)))d=addD(d,-1);while(set.has(ymd(d))){n++;d=addD(d,-1)}return n}
+function markVisit(){const s=ymd(new Date());st.visits=st.visits||[];if(!st.visits.includes(s)){st.visits.push(s);st.visits=st.visits.slice(-400);save()}}
+function hibiHTML(d){const lu=lunarAt(d),ro=rokuyo(d),ks=kanshi(d),age=moonAge(d);const ev=eventsOn(d).filter(x=>x.kind!=='暦');const vs=st.visits||[];const sk=streak(vs);
+ const last7=Array.from({length:7},(_,i)=>addD(d,i-6));
+ return `<div class="card hibi"><div style="display:flex;gap:14px;align-items:center"><div style="text-align:center;flex:none;width:76px"><div style="font-size:13px;font-weight:700;color:var(--acc)">${d.getMonth()+1}月 ${WD[d.getDay()]}曜</div><div style="font-size:46px;font-weight:900;line-height:1">${d.getDate()}</div><div class="note">${lu?`旧暦${lu.leap?'閏':''}${lu.month}/${lu.day}`:''}</div></div>
+ <div style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:13.5px;line-height:1.6">
+ ${ro?`<div><b>${ro[0]}</b> <span class="note">${ro[1]}</span></div>`:''}
+ <div><b>${ks.name}の日</b>${ks.note?` <span class="note">${esc(ks.note)}</span>`:''}</div>
+ <div style="display:flex;align-items:center;gap:6px">${moonSVG(age,24)}<span><b>${lu?moonName(lu.day):''}</b> <span class="note">月齢${age.toFixed(1)}</span></span></div></div></div>
+ ${ev.length?`<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:13.5px"><span class="lab">きょうは</span> ${ev.map(e=>`<b>${esc(e.name)}</b>`).join('・')}</div>`:''}
+ <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:8px"><span class="note" style="flex:none">ひらいた日</span><span style="display:flex;gap:5px">${last7.map(x=>`<i title="${ymd(x)}" style="width:18px;height:18px;border-radius:50%;display:inline-block;background:${vs.includes(ymd(x))?'var(--acc)':'#f3e3c9'}"></i>`).join('')}</span><span style="margin-left:auto;font-size:13px;font-weight:900;color:var(--acc)">${sk}日連続</span></div>
+ <p class="note" style="margin:4px 0 0">六曜や干支日の吉凶は昔からの言い伝えです。</p></div>`}
+function quizHTML(d){const z=quiz(d),s=ymd(d),a=(st.quiz||{})[s];const days=Object.keys(st.quiz||{});const ok=Object.values(st.quiz||{}).filter(x=>x.ok).length;
+ return `<div class="card" id="quizcard"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="lab">フクロウ先生の きょうの一問</span><span class="note">${streak(days)}日連続 ・ 正解${ok}</span></div>
+ <p style="margin:6px 0 8px;font-size:15.5px;font-weight:900;line-height:1.6">${esc(z.q)}</p>
+ <div style="display:grid;gap:6px">${z.opts.map((o,i)=>{const pick=a&&a.c===i,right=o===z.ans;const bg=a?(right?'background:var(--greens);color:var(--green)':pick?'background:var(--accs);color:var(--accd)':'opacity:.6'):'';return `<button class="btn" style="justify-content:flex-start;text-align:left;border:2px solid var(--line);font-size:14px;min-height:46px;${bg}" ${a?'disabled':''} data-qa="${i}">${a&&right?'○ ':a&&pick?'× ':''}${esc(o)}</button>`}).join('')}</div>
+ ${a?`<p style="margin:10px 0 0;font-size:14px;line-height:1.7"><b>${a.ok?'正解じゃ!':'おしい!'}</b> ${esc(z.exp)} あしたの一問もお楽しみに。</p>`:''}</div>`}
+function wordsHTML(d){const w=dailyWords(d);return `<div class="sec"><h2>きょうの ことば と いろ</h2><span>${esc(w.season)}</span></div><div class="list">
+ ${w.kigo?`<div class="row"><span class="tag t-kotoba">季語</span><p style="margin:0;font-size:14px;line-height:1.7"><b>${esc(w.kigo.name)}</b>(${esc(w.kigo.yomi)}) ${esc(w.kigo.one)}。</p></div>`:''}
+ ${w.ku?`<div class="row"><span class="tag t-koyomi">名句</span><p style="margin:0;font-size:15px;line-height:1.7;font-weight:700">${esc(w.ku.text)}<span class="note" style="font-weight:500"> ― ${esc(w.ku.author)}</span></p></div>`:''}
+ ${w.iro?`<div class="row" style="align-items:center"><span style="flex:none;width:44px;height:44px;border-radius:12px;background:${esc(w.iro.hex)};border:1px solid rgba(0,0,0,.08)"></span><p style="margin:0;font-size:14px;line-height:1.6"><b>${esc(w.iro.name)}</b>(${esc(w.iro.yomi)}) <span class="note">${esc(w.iro.hex)}</span><br>${esc(w.iro.one)}。</p></div>`:''}</div>`}
+let seaCat='flower';
+function seasonalHTML(d){const cats=[['flower','花'],['tree','木'],['veg','野菜'],['fish','魚介'],['fruit','果物']];const a=seasonalNow(d,seaCat);
+ return `<div class="sec"><h2>いま見頃・いま旬</h2><span>${d.getMonth()+1}月 ・ ${seasonalNow(d).length}件</span></div>
+ <div class="hscroll">${cats.map(([k,l])=>`<button class="chip" data-sc="${k}" aria-pressed="${seaCat===k}">${l} ${seasonalNow(d,k).length}</button>`).join('')}</div>
+ <div class="grid2" style="margin-top:10px">${a.map(x=>{const i=seaItem(x);return `<button class="tile" data-item="${esc(i.id)}"><div class="ph" style="height:80px;background:${BG[i.cat]}" data-q="${esc(x.q)}">${ICON[i.cat]}</div><b style="font-size:15px">${esc(x.name)}${st.met[i.id]?' ✓':''}</b>${x.hanakotoba?`<span class="hk">${esc(x.hanakotoba[0])}</span>`:''}<p>${esc(x.one)}</p></button>`}).join('')}</div>`}
+function pickupHTML(d){const x=pickup(d);if(!x)return '';const i=seaItem(x);return `<button class="tile" style="margin-top:12px;padding:12px" data-item="${esc(i.id)}"><span class="lab">きょうの一枚 ・ ${esc(i.lab)}</span><div class="ph" style="height:170px;margin-top:4px;background:${BG[i.cat]}" data-q="${esc(x.q)}">${ICON[i.cat]}</div><b style="font-size:19px">${esc(x.name)} <span class="note" style="font-weight:500">${esc(x.yomi)}</span></b>${x.hanakotoba?`<span class="hk">花言葉 ${esc(x.hanakotoba.join('・'))}</span>`:''}<p style="font-size:13.5px">${esc(x.one)}。見頃・旬は${monthsText(x.months)}。</p></button>`}
+function owlToday(d,k,kd){const lu=lunarAt(d),ro=rokuyo(d);const n=diffD(pd(k.date),d)+1;if(n===1&&kd.letter)return kd.letter;const p=pickup(d);const tail=`今日は${ro?ro[0]:''}、月は${lu?moonName(lu.day):''}じゃ。${p?`きょうの一枚は「${p.name}」。${p.one}。`:''}`;if(n===1)return `今日から七十二候は「${kd.name}(${kd.yomi})」。${kd.meaning}頃じゃ。`+tail;
+ const opens=[`七十二候は「${kd.name}(${kd.yomi})」の${n}日目。`,`今は「${kd.name}」、${kd.meaning}頃じゃ。`,`「${kd.name}」も${n}日目になったのう。`];const r=seedRand('owl'+ymd(d));
+ return `${pickR(r,opens)}今日は${ro?ro[0]:''}、月は${lu?moonName(lu.day):''}じゃ。${p?`きょうの一枚は「${p.name}」。${p.one}。`:''}`}
+function wxPlace(){const t=st.trip,now=ymd(new Date());if(t&&t.from<=now&&now<=t.to){const p=pref(t.pref);return {name:t.pref,lat:p.lat,lon:p.lon}}if(st.place)return st.place;const p=pref(st.region);return {name:p.name+'(県庁所在地)',lat:p.lat,lon:p.lon}}
+let plResults=[];
+async function geocode(q){const u=`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=10&language=ja&countryCode=JP&format=json`;try{const j=await (await fetch(u)).json();return (j.results||[]).filter(x=>x.country_code==='JP'||!x.country_code)}catch(_){return null}}
+
 /* ========== 描画 ========== */
 function render(){document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.v===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  const a=$('#app');a.innerHTML=view==='home'?homeV():view==='koyomi'?koyomiV():view==='sake'?sakeV():view==='trip'?tripV():zukanV();
  hydrateCommons(a);hydratePhotos(a);if(view==='home')fillWeather()}
 
 /* ========== 操作 ========== */
-document.addEventListener('click',async e=>{const t=e.target.closest('[data-v],[data-x],[data-item],[data-scope],[data-up],[data-bd],[data-bddel],[data-met],[data-metphoto],[data-ask],[data-kou],[data-st],[data-star],[data-log],[data-lgdel],[data-wishdel],[data-tm],[data-tr],[data-place],[data-cand],[data-topic],[data-fav],[data-copy]');if(!t)return;const d=t.dataset;
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-sc],[data-qa],[data-pl],[data-v],[data-x],[data-item],[data-scope],[data-up],[data-bd],[data-bddel],[data-met],[data-metphoto],[data-ask],[data-kou],[data-st],[data-star],[data-log],[data-lgdel],[data-wishdel],[data-tm],[data-tr],[data-place],[data-cand],[data-topic],[data-fav],[data-copy]');if(!t)return;const d=t.dataset;
+ if(d.sc){seaCat=d.sc;render();return}
+ if(d.qa){const z=quiz(new Date()),s=ymd(new Date());st.quiz=st.quiz||{};if(st.quiz[s])return;const i=+d.qa;st.quiz[s]={c:i,ok:z.opts[i]===z.ans};save();$('#quizcard').outerHTML=quizHTML(new Date());toast(st.quiz[s].ok?'正解!':'おしい!');return}
+ if(d.pl){const r=plResults[+d.pl];if(!r)return;st.place={name:r.name+(r.admin1?`(${r.admin1})`:''),lat:r.latitude,lon:r.longitude};const pf=D.prefs.find(x=>x.name===r.admin1);if(pf)st.region=pf.name;save();toast(r.name+'を天気の地点にしました');closeAll();openOv('設定',settingsHTML());return}
  if(d.v){view=d.v;try{localStorage.setItem('fk-view',view)}catch(_){}render();window.scrollTo(0,0);return}
  if(d.scope){if(d.scope==='local'&&scope==='local'){openOv('設定',settingsHTML());return}scope=d.scope;render();return}
  if(d.item){openItem(d.item);return}
@@ -518,8 +591,11 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-v],[
  if(x==='close')closeOv();
  else if(x==='doorclose'){$('#door').classList.remove('open');document.body.style.overflow=''}
  else if(x==='settings')openOv('設定',settingsHTML());
- else if(x==='week'){const w=await weather(pref(activeRegion()));if(w)openOv('1週間の天気',`<div class="card">${w.time.map((s,i)=>`<div class="row" style="align-items:center">${wxIcon(w.weather_code[i],34)}<span style="width:84px;font-weight:700">${jdw(s)}</span><span><span class="hot">${Math.round(w.temperature_2m_max[i])}℃</span> / <span class="cold">${Math.round(w.temperature_2m_min[i])}℃</span> ・ 降水${w.precipitation_probability_max[i]}%</span></div>`).join('')}</div><p class="note">天気:Open-Meteo.com(CC BY 4.0)。気象警報は含みません。</p>`)}
+ else if(x==='week'){const w=await weather(wxPlace());if(w)openOv('1週間の天気',`<div class="card">${w.time.map((s,i)=>`<div class="row" style="align-items:center">${wxIcon(w.weather_code[i],34)}<span style="width:84px;font-weight:700">${jdw(s)}</span><span><span class="hot">${Math.round(w.temperature_2m_max[i])}℃</span> / <span class="cold">${Math.round(w.temperature_2m_min[i])}℃</span> ・ 降水${w.precipitation_probability_max[i]}%</span></div>`).join('')}</div><p class="note">天気:Open-Meteo.com(CC BY 4.0)。気象警報は含みません。</p>`)}
  else if(x==='savecond'){for(const[k,id]of[['rain','crain'],['hot','chot'],['cold','ccold'],['drop','cdrop']]){const v=Number($('#'+id).value);if(Number.isFinite(v))st.cfg[k]=v}save();toast('保存しました')}
+ else if(x==='plsearch'){const q=$('#plq').value.trim();if(!q){toast('市町村名を入れてください');return}$('#plres').innerHTML='<p class="note">探しています…</p>';const rs=await geocode(q);if(rs===null){$('#plres').innerHTML='<p class="note">検索できませんでした。電波を確かめてください。</p>';return}plResults=rs;$('#plres').innerHTML=rs.length?`<div class="list" style="margin-top:8px;border:2px solid var(--line)">${rs.map((r,i)=>`<button class="li" data-pl="${i}"><span style="flex:1"><b>${esc(r.name)}</b><small>${esc([r.admin1,r.admin2].filter(Boolean).join(' '))}</small></span></button>`).join('')}</div>`:'<p class="note">見つかりませんでした。「市」を付けずに入れてみてください。</p>'}
+ else if(x==='plgeo'){if(!navigator.geolocation){toast('位置情報が使えません');return}navigator.geolocation.getCurrentPosition(p=>{const la=+p.coords.latitude.toFixed(3),lo=+p.coords.longitude.toFixed(3);let b=null,bd=1e9;for(const q of D.prefs){const dd=(q.lat-la)**2+(q.lon-lo)**2;if(dd<bd){bd=dd;b=q}}st.place={name:'現在地付近('+b.name+')',lat:la,lon:lo};st.region=b.name;save();toast('現在地を天気の地点にしました');closeAll();openOv('設定',settingsHTML())},()=>toast('現在地を取得できませんでした'))}
+ else if(x==='plclear'){st.place=null;save();closeAll();openOv('設定',settingsHTML())}
  else if(x==='geo'){if(!navigator.geolocation){toast('位置情報が使えません');return}navigator.geolocation.getCurrentPosition(p=>{let b=null,bd=1e9;for(const q of D.prefs){const dd=(q.lat-p.coords.latitude)**2+(q.lon-p.coords.longitude)**2;if(dd<bd){bd=dd;b=q}}st.region=b.name;save();toast(b.name+'にしました');closeAll();render()},()=>toast('現在地を取得できませんでした'))}
  else if(x==='bdadd'){const n=$('#bdname').value.trim(),dt=$('#bddate').value;if(!n||!dt){toast('名前と誕生日を入れてください');return}st.birthdays.push({id:uid(),name:n,md:dt.slice(5)});save();toast('登録しました');closeAll();openOv('設定',settingsHTML())}
  else if(x==='bdshare'){const m=$('#bdmsg').textContent;try{if(navigator.share)await navigator.share({text:m});else{await navigator.clipboard.writeText(m);toast('コピーしました')}}catch(_){}}
@@ -538,13 +614,14 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-v],[
  else if(x==='treeset'){const n=$('#treename').value.trim();if(!n)return;st.tree.name=n;save();render()}
  else if(x==='treephoto')pickPhoto(pid=>{const k=kouData(kouAt(new Date()).no);st.tree.photos.push({pid,date:ymd(new Date()),kou:k.name});save();render();toast('今日の一枚を残しました')});
 });
+document.addEventListener('keydown',e=>{if(e.target.id==='plq'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();document.querySelector('[data-x=plsearch]').click()}});
 document.addEventListener('change',e=>{if(e.target.id==='sregion'){st.region=e.target.value;save();toast(st.region+'にしました')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('open'))closeOv()});
 
 /* ========== 読み込み ========== */
 async function getJSON(p){const r=await fetch(p+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(p);return r.json()}
-async function boot(first){try{const [cal,kou,days,sky,drinks,places,prefs,months]=await Promise.all(['calendar','kou','days','sky','drinks','places','prefs','months'].map(n=>getJSON(`data/${n}.json`)));
-  D={cal,kou,days,sky,drinks,places,prefs,months};KOU=cal.kou;MOON=cal.moon;LUNAR=cal.lunarMonths;if(!openStack.length)render();if(first)maybeDoor()}
+async function boot(first){try{const [cal,kou,days,sky,drinks,places,prefs,months,seasonal,daily]=await Promise.all(['calendar','kou','days','sky','drinks','places','prefs','months','seasonal','daily'].map(n=>getJSON(`data/${n}.json`)));
+  D={cal,kou,days,sky,drinks,places,prefs,months,seasonal,daily};markVisit();KOU=cal.kou;MOON=cal.moon;LUNAR=cal.lunarMonths;if(!openStack.length)render();if(first)maybeDoor()}
  catch(e){if(first)$('#app').innerHTML='<div class="empty" style="padding-top:30vh">データを読み込めませんでした。電波の良い場所で開き直してください。</div>'}}
 load();boot(true);
 let lastDay=ymd(new Date());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const n=ymd(new Date());if(n!==lastDay){lastDay=n;boot(true)}else if(view==='home'&&!openStack.length)fillWeather()}});

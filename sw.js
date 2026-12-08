@@ -1,7 +1,7 @@
 // オフラインでも最後に見た内容を表示するためのサービスワーカー。
 // 同じ github.io の他のアプリのキャッシュは消さない(自分の接頭辞だけ整理する)。
 const PREFIX = 'fukurou-';
-const CACHE = PREFIX + 'v1';
+const CACHE = PREFIX + 'v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => {

@@ -1,0 +1,1722 @@
+[
+ {
+  "id": "f-うめ",
+  "cat": "flower",
+  "name": "梅",
+  "yomi": "うめ",
+  "months": [
+   1,
+   2,
+   3
+  ],
+  "one": "早春に香り高く咲く。白梅と紅梅がある",
+  "q": "Prunus mume flower",
+  "hanakotoba": [
+   "高潔",
+   "忠実"
+  ]
+ },
+ {
+  "id": "f-ふくじゅそう",
+  "cat": "flower",
+  "name": "福寿草",
+  "yomi": "ふくじゅそう",
+  "months": [
+   1,
+   2,
+   3
+  ],
+  "one": "新年を祝う黄金色の花。別名は元日草",
+  "q": "Adonis amurensis",
+  "hanakotoba": [
+   "幸せを招く",
+   "永久の幸福"
+  ]
+ },
+ {
+  "id": "f-すいせん",
+  "cat": "flower",
+  "name": "水仙",
+  "yomi": "すいせん",
+  "months": [
+   12,
+   1,
+   2
+  ],
+  "one": "冬に香り高く咲く。海辺の群生地が各地にある",
+  "q": "Narcissus tazetta",
+  "hanakotoba": [
+   "自己愛",
+   "神秘"
+  ]
+ },
+ {
+  "id": "f-つばき",
+  "cat": "flower",
+  "name": "椿",
+  "yomi": "つばき",
+  "months": [
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
+  "one": "冬から春に咲く日本原産の花。花ごとぽとりと落ちる",
+  "q": "Camellia japonica",
+  "hanakotoba": [
+   "控えめな優しさ",
+   "誇り"
+  ]
+ },
+ {
+  "id": "f-さざんか",
+  "cat": "flower",
+  "name": "山茶花",
+  "yomi": "さざんか",
+  "months": [
+   10,
+   11,
+   12,
+   1
+  ],
+  "one": "花びらが一枚ずつ散るのが椿との見分け方",
+  "q": "Camellia sasanqua",
+  "hanakotoba": [
+   "困難に打ち勝つ",
+   "ひたむきさ"
+  ]
+ },
+ {
+  "id": "f-ろうばい",
+  "cat": "flower",
+  "name": "蝋梅",
+  "yomi": "ろうばい",
+  "months": [
+   1,
+   2
+  ],
+  "one": "蝋細工のような黄色い花が甘く香る",
+  "q": "Chimonanthus praecox",
+  "hanakotoba": [
+   "慈愛",
+   "先導"
+  ]
+ },
+ {
+  "id": "f-しくらめん",
+  "cat": "flower",
+  "name": "シクラメン",
+  "yomi": "しくらめん",
+  "months": [
+   11,
+   12,
+   1,
+   2,
+   3
+  ],
+  "one": "冬の鉢花の代表。涼しい窓辺で長く咲く",
+  "q": "Cyclamen persicum",
+  "hanakotoba": [
+   "遠慮",
+   "はにかみ"
+  ]
+ },
+ {
+  "id": "f-はぼたん",
+  "cat": "flower",
+  "name": "葉牡丹",
+  "yomi": "はぼたん",
+  "months": [
+   11,
+   12,
+   1,
+   2
+  ],
+  "one": "寒さで中心の葉が白や紅に色づく",
+  "q": "Ornamental cabbage",
+  "hanakotoba": [
+   "祝福",
+   "利益"
+  ]
+ },
+ {
+  "id": "f-くりすますろーず",
+  "cat": "flower",
+  "name": "クリスマスローズ",
+  "yomi": "くりすますろーず",
+  "months": [
+   1,
+   2,
+   3
+  ],
+  "one": "うつむいて咲く冬の花",
+  "q": "Helleborus",
+  "hanakotoba": [
+   "いたわり",
+   "不安を和らげて"
+  ]
+ },
+ {
+  "id": "f-ひいらぎ",
+  "cat": "flower",
+  "name": "柊",
+  "yomi": "ひいらぎ",
+  "months": [
+   11,
+   12
+  ],
+  "one": "葉の陰に咲く白い小花が甘く香る",
+  "q": "Osmanthus heterophyllus flower",
+  "hanakotoba": [
+   "用心深さ",
+   "先見の明"
+  ]
+ },
+ {
+  "id": "f-ぽいんせちあ",
+  "cat": "flower",
+  "name": "ポインセチア",
+  "yomi": "ぽいんせちあ",
+  "months": [
+   11,
+   12
+  ],
+  "one": "赤い部分は花ではなく苞という葉",
+  "q": "Poinsettia",
+  "hanakotoba": [
+   "祝福",
+   "聖なる願い"
+  ]
+ },
+ {
+  "id": "f-なのはな",
+  "cat": "flower",
+  "name": "菜の花",
+  "yomi": "なのはな",
+  "months": [
+   2,
+   3,
+   4
+  ],
+  "one": "一面の黄色が春の野を明るくする",
+  "q": "Brassica rapa flower field",
+  "hanakotoba": [
+   "快活",
+   "明るさ"
+  ]
+ },
+ {
+  "id": "f-じんちょうげ",
+  "cat": "flower",
+  "name": "沈丁花",
+  "yomi": "じんちょうげ",
+  "months": [
+   2,
+   3
+  ],
+  "one": "遠くまで届く甘い香りで春を知らせる",
+  "q": "Daphne odora",
+  "hanakotoba": [
+   "栄光",
+   "不滅"
+  ]
+ },
+ {
+  "id": "f-もも",
+  "cat": "flower",
+  "name": "桃",
+  "yomi": "もも",
+  "months": [
+   3,
+   4
+  ],
+  "one": "桃の節句の花。魔除けの力があるとされた",
+  "q": "Prunus persica flower",
+  "hanakotoba": [
+   "天下無敵",
+   "私はあなたのとりこ"
+  ]
+ },
+ {
+  "id": "f-さくら",
+  "cat": "flower",
+  "name": "桜",
+  "yomi": "さくら",
+  "months": [
+   3,
+   4
+  ],
+  "one": "開花の便りが南から北へ進む、日本の春の花",
+  "q": "Cherry blossoms Japan",
+  "hanakotoba": [
+   "精神の美",
+   "優美な女性"
+  ]
+ },
+ {
+  "id": "f-すみれ",
+  "cat": "flower",
+  "name": "菫",
+  "yomi": "すみれ",
+  "months": [
+   3,
+   4,
+   5
+  ],
+  "one": "道端にひっそり咲く紫の小さな花",
+  "q": "Viola mandshurica",
+  "hanakotoba": [
+   "謙虚",
+   "誠実"
+  ]
+ },
+ {
+  "id": "f-ちゅーりっぷ",
+  "cat": "flower",
+  "name": "チューリップ",
+  "yomi": "ちゅーりっぷ",
+  "months": [
+   3,
+   4,
+   5
+  ],
+  "one": "色ごとに花言葉が変わる春の花",
+  "q": "Tulip field",
+  "hanakotoba": [
+   "思いやり"
+  ]
+ },
+ {
+  "id": "f-ふじ",
+  "cat": "flower",
+  "name": "藤",
+  "yomi": "ふじ",
+  "months": [
+   4,
+   5
+  ],
+  "one": "紫の花房が風に揺れる。藤棚の名所が各地にある",
+  "q": "Wisteria floribunda",
+  "hanakotoba": [
+   "優しさ",
+   "歓迎"
+  ]
+ },
+ {
+  "id": "f-つつじ",
+  "cat": "flower",
+  "name": "躑躅",
+  "yomi": "つつじ",
+  "months": [
+   4,
+   5
+  ],
+  "one": "庭や生け垣を赤やピンクに染める",
+  "q": "Rhododendron azalea Japan",
+  "hanakotoba": [
+   "節度",
+   "慎み"
+  ]
+ },
+ {
+  "id": "f-ぼたん",
+  "cat": "flower",
+  "name": "牡丹",
+  "yomi": "ぼたん",
+  "months": [
+   4,
+   5
+  ],
+  "one": "「百花の王」と呼ばれる大輪の花",
+  "q": "Paeonia suffruticosa",
+  "hanakotoba": [
+   "風格",
+   "富貴"
+  ]
+ },
+ {
+  "id": "f-しゃくやく",
+  "cat": "flower",
+  "name": "芍薬",
+  "yomi": "しゃくやく",
+  "months": [
+   5,
+   6
+  ],
+  "one": "「立てば芍薬」の美人のたとえの花",
+  "q": "Paeonia lactiflora",
+  "hanakotoba": [
+   "恥じらい",
+   "はにかみ"
+  ]
+ },
+ {
+  "id": "f-ばら",
+  "cat": "flower",
+  "name": "薔薇",
+  "yomi": "ばら",
+  "months": [
+   5,
+   6,
+   10,
+   11
+  ],
+  "one": "春と秋に見頃を迎える",
+  "q": "Rose garden",
+  "hanakotoba": [
+   "愛",
+   "美"
+  ]
+ },
+ {
+  "id": "f-あじさい",
+  "cat": "flower",
+  "name": "紫陽花",
+  "yomi": "あじさい",
+  "months": [
+   6,
+   7
+  ],
+  "one": "土の性質で色が変わる、梅雨の花",
+  "q": "Hydrangea macrophylla",
+  "hanakotoba": [
+   "移り気",
+   "辛抱強い愛情"
+  ]
+ },
+ {
+  "id": "f-はなしょうぶ",
+  "cat": "flower",
+  "name": "花菖蒲",
+  "yomi": "はなしょうぶ",
+  "months": [
+   6
+  ],
+  "one": "梅雨の庭園を彩る。あやめ・杜若とよく比べられる",
+  "q": "Iris ensata",
+  "hanakotoba": [
+   "優しい心",
+   "うれしい知らせ"
+  ]
+ },
+ {
+  "id": "f-くちなし",
+  "cat": "flower",
+  "name": "梔子",
+  "yomi": "くちなし",
+  "months": [
+   6,
+   7
+  ],
+  "one": "甘く強い香りの白い花",
+  "q": "Gardenia jasminoides",
+  "hanakotoba": [
+   "とても幸せです"
+  ]
+ },
+ {
+  "id": "f-はす",
+  "cat": "flower",
+  "name": "蓮",
+  "yomi": "はす",
+  "months": [
+   7,
+   8
+  ],
+  "one": "早朝に開き、昼には閉じる",
+  "q": "Nelumbo nucifera",
+  "hanakotoba": [
+   "清らかな心",
+   "神聖"
+  ]
+ },
+ {
+  "id": "f-あさがお",
+  "cat": "flower",
+  "name": "朝顔",
+  "yomi": "あさがお",
+  "months": [
+   7,
+   8,
+   9
+  ],
+  "one": "江戸時代に品種改良が大流行した",
+  "q": "Ipomoea nil",
+  "hanakotoba": [
+   "はかない恋",
+   "固い絆"
+  ]
+ },
+ {
+  "id": "f-ひまわり",
+  "cat": "flower",
+  "name": "向日葵",
+  "yomi": "ひまわり",
+  "months": [
+   7,
+   8
+  ],
+  "one": "太陽に向かって咲く夏の花",
+  "q": "Sunflower field",
+  "hanakotoba": [
+   "憧れ",
+   "あなただけを見つめる"
+  ]
+ },
+ {
+  "id": "f-さるすべり",
+  "cat": "flower",
+  "name": "百日紅",
+  "yomi": "さるすべり",
+  "months": [
+   7,
+   8,
+   9
+  ],
+  "one": "夏の間、百日ほど咲き続ける",
+  "q": "Lagerstroemia indica",
+  "hanakotoba": [
+   "雄弁",
+   "愛敬"
+  ]
+ },
+ {
+  "id": "f-ききょう",
+  "cat": "flower",
+  "name": "桔梗",
+  "yomi": "ききょう",
+  "months": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "one": "秋の七草のひとつ。星形の青紫の花",
+  "q": "Platycodon grandiflorus",
+  "hanakotoba": [
+   "永遠の愛",
+   "誠実"
+  ]
+ },
+ {
+  "id": "f-はぎ",
+  "cat": "flower",
+  "name": "萩",
+  "yomi": "はぎ",
+  "months": [
+   7,
+   8,
+   9
+  ],
+  "one": "秋の七草の筆頭。万葉集で最も多く詠まれた花",
+  "q": "Lespedeza bicolor",
+  "hanakotoba": [
+   "思案",
+   "柔軟な精神"
+  ]
+ },
+ {
+  "id": "f-ひがんばな",
+  "cat": "flower",
+  "name": "彼岸花",
+  "yomi": "ひがんばな",
+  "months": [
+   9
+  ],
+  "one": "秋の彼岸の頃、田の畦を赤く染める",
+  "q": "Lycoris radiata",
+  "hanakotoba": [
+   "情熱",
+   "あきらめ"
+  ]
+ },
+ {
+  "id": "f-こすもす",
+  "cat": "flower",
+  "name": "秋桜",
+  "yomi": "こすもす",
+  "months": [
+   9,
+   10
+  ],
+  "one": "秋風に揺れる花。各地にコスモス畑がある",
+  "q": "Cosmos bipinnatus field",
+  "hanakotoba": [
+   "乙女の真心",
+   "調和"
+  ]
+ },
+ {
+  "id": "f-きんもくせい",
+  "cat": "flower",
+  "name": "金木犀",
+  "yomi": "きんもくせい",
+  "months": [
+   9,
+   10
+  ],
+  "one": "姿より先に甘い香りで秋を知らせる",
+  "q": "Osmanthus fragrans aurantiacus",
+  "hanakotoba": [
+   "謙虚",
+   "気高い人"
+  ]
+ },
+ {
+  "id": "f-りんどう",
+  "cat": "flower",
+  "name": "竜胆",
+  "yomi": "りんどう",
+  "months": [
+   9,
+   10,
+   11
+  ],
+  "one": "晴れた日にだけ開く青紫の花",
+  "q": "Gentiana scabra",
+  "hanakotoba": [
+   "誠実",
+   "悲しんでいるあなたを愛する"
+  ]
+ },
+ {
+  "id": "f-きく",
+  "cat": "flower",
+  "name": "菊",
+  "yomi": "きく",
+  "months": [
+   10,
+   11
+  ],
+  "one": "重陽の節句の花。各地で菊花展が開かれる",
+  "q": "Chrysanthemum Japan exhibition",
+  "hanakotoba": [
+   "高貴",
+   "高潔"
+  ]
+ },
+ {
+  "id": "f-つわぶき",
+  "cat": "flower",
+  "name": "石蕗",
+  "yomi": "つわぶき",
+  "months": [
+   10,
+   11,
+   12
+  ],
+  "one": "日陰や海辺の岩場でも咲く黄色い花",
+  "q": "Farfugium japonicum",
+  "hanakotoba": [
+   "謙遜",
+   "困難に負けない"
+  ]
+ },
+ {
+  "id": "t-なんてん",
+  "cat": "tree",
+  "name": "南天",
+  "yomi": "なんてん",
+  "months": [
+   11,
+   12,
+   1,
+   2
+  ],
+  "one": "「難を転ずる」縁起木。冬の赤い実",
+  "q": "Nandina domestica berries"
+ },
+ {
+  "id": "t-せんりょう",
+  "cat": "tree",
+  "name": "千両",
+  "yomi": "せんりょう",
+  "months": [
+   12,
+   1
+  ],
+  "one": "実が葉の上に付く正月の縁起物",
+  "q": "Sarcandra glabra"
+ },
+ {
+  "id": "t-まんりょう",
+  "cat": "tree",
+  "name": "万両",
+  "yomi": "まんりょう",
+  "months": [
+   12,
+   1,
+   2
+  ],
+  "one": "実が葉の下に垂れる。千両との見分け方",
+  "q": "Ardisia crenata"
+ },
+ {
+  "id": "t-まつ",
+  "cat": "tree",
+  "name": "松",
+  "yomi": "まつ",
+  "months": [
+   1
+  ],
+  "one": "門松に使う、常緑で長寿の象徴",
+  "q": "Japanese black pine"
+ },
+ {
+  "id": "t-たけ",
+  "cat": "tree",
+  "name": "竹",
+  "yomi": "たけ",
+  "months": [
+   1,
+   5
+  ],
+  "one": "門松の竹。5月の筍は竹の子ども",
+  "q": "Phyllostachys bamboo forest"
+ },
+ {
+  "id": "t-けやき",
+  "cat": "tree",
+  "name": "欅",
+  "yomi": "けやき",
+  "months": [
+   4,
+   5,
+   11
+  ],
+  "one": "春の新緑と秋の紅葉が美しい並木の木",
+  "q": "Zelkova serrata"
+ },
+ {
+  "id": "t-くすのき",
+  "cat": "tree",
+  "name": "楠",
+  "yomi": "くすのき",
+  "months": [
+   4,
+   5
+  ],
+  "one": "春に古い葉を落とす常緑の大木。神社の御神木に多い",
+  "q": "Cinnamomum camphora big tree"
+ },
+ {
+  "id": "t-いちょう",
+  "cat": "tree",
+  "name": "銀杏",
+  "yomi": "いちょう",
+  "months": [
+   11,
+   12
+  ],
+  "one": "黄葉の並木道。実は銀杏(ぎんなん)",
+  "q": "Ginkgo biloba autumn avenue"
+ },
+ {
+  "id": "t-もみじ",
+  "cat": "tree",
+  "name": "紅葉(楓)",
+  "yomi": "もみじ",
+  "months": [
+   11,
+   12
+  ],
+  "one": "秋の山や寺社を赤く染める",
+  "q": "Acer palmatum autumn"
+ },
+ {
+  "id": "t-かつら",
+  "cat": "tree",
+  "name": "桂",
+  "yomi": "かつら",
+  "months": [
+   10,
+   11
+  ],
+  "one": "黄葉した葉が甘い香りを放つ",
+  "q": "Cercidiphyllum japonicum autumn"
+ },
+ {
+  "id": "t-どうだんつつじ",
+  "cat": "tree",
+  "name": "満天星躑躅",
+  "yomi": "どうだんつつじ",
+  "months": [
+   4,
+   11
+  ],
+  "one": "春は白い鈴形の花、秋は真っ赤な紅葉",
+  "q": "Enkianthus perulatus"
+ },
+ {
+  "id": "t-めたせこいあ",
+  "cat": "tree",
+  "name": "メタセコイア",
+  "yomi": "めたせこいあ",
+  "months": [
+   11,
+   12
+  ],
+  "one": "晩秋にれんが色に色づく並木",
+  "q": "Metasequoia avenue autumn"
+ },
+ {
+  "id": "v-はくさい",
+  "cat": "veg",
+  "name": "白菜",
+  "yomi": "はくさい",
+  "months": [
+   11,
+   12,
+   1,
+   2
+  ],
+  "one": "冬の鍋に欠かせない。霜に当たると甘くなる",
+  "q": "Napa cabbage"
+ },
+ {
+  "id": "v-だいこん",
+  "cat": "veg",
+  "name": "大根",
+  "yomi": "だいこん",
+  "months": [
+   11,
+   12,
+   1,
+   2
+  ],
+  "one": "冬の大根は甘く、煮物やおでんに",
+  "q": "Daikon radish"
+ },
+ {
+  "id": "v-かぶ",
+  "cat": "veg",
+  "name": "蕪",
+  "yomi": "かぶ",
+  "months": [
+   11,
+   12,
+   1
+  ],
+  "one": "春の七草の「すずな」。千枚漬けにも",
+  "q": "Turnip kabu"
+ },
+ {
+  "id": "v-しゅんぎく",
+  "cat": "veg",
+  "name": "春菊",
+  "yomi": "しゅんぎく",
+  "months": [
+   11,
+   12,
+   1,
+   2
+  ],
+  "one": "香りの強い鍋の名脇役",
+  "q": "Glebionis coronaria leaves"
+ },
+ {
+  "id": "v-ほうれんそう",
+  "cat": "veg",
+  "name": "ほうれん草",
+  "yomi": "ほうれんそう",
+  "months": [
+   12,
+   1,
+   2
+  ],
+  "one": "寒さに当たると甘みが増す冬の葉物",
+  "q": "Spinach leaves"
+ },
+ {
+  "id": "v-こまつな",
+  "cat": "veg",
+  "name": "小松菜",
+  "yomi": "こまつな",
+  "months": [
+   12,
+   1,
+   2
+  ],
+  "one": "東京の小松川が名の由来。雑煮にも入る",
+  "q": "Komatsuna"
+ },
+ {
+  "id": "v-ねぎ",
+  "cat": "veg",
+  "name": "葱",
+  "yomi": "ねぎ",
+  "months": [
+   11,
+   12,
+   1,
+   2
+  ],
+  "one": "冬の季語。鍋や薬味に",
+  "q": "Welsh onion negi"
+ },
+ {
+  "id": "v-れんこん",
+  "cat": "veg",
+  "name": "蓮根",
+  "yomi": "れんこん",
+  "months": [
+   11,
+   12,
+   1,
+   2
+  ],
+  "one": "穴から先が見通せる縁起物。おせちにも",
+  "q": "Lotus root renkon"
+ },
+ {
+  "id": "v-ごぼう",
+  "cat": "veg",
+  "name": "牛蒡",
+  "yomi": "ごぼう",
+  "months": [
+   11,
+   12,
+   1
+  ],
+  "one": "香りの良い根菜。きんぴらや煮しめに",
+  "q": "Burdock root gobo"
+ },
+ {
+  "id": "v-さといも",
+  "cat": "veg",
+  "name": "里芋",
+  "yomi": "さといも",
+  "months": [
+   10,
+   11,
+   12
+  ],
+  "one": "子芋がたくさんつき、子孫繁栄の縁起物",
+  "q": "Taro satoimo"
+ },
+ {
+  "id": "v-ぶろっこりー",
+  "cat": "veg",
+  "name": "ブロッコリー",
+  "yomi": "ぶろっこりー",
+  "months": [
+   11,
+   12,
+   1,
+   2,
+   3
+  ],
+  "one": "冬から春が旬",
+  "q": "Broccoli"
+ },
+ {
+  "id": "v-せり",
+  "cat": "veg",
+  "name": "芹",
+  "yomi": "せり",
+  "months": [
+   1,
+   2,
+   3
+  ],
+  "one": "春の七草の筆頭。宮城のせり鍋が知られる",
+  "q": "Oenanthe javanica"
+ },
+ {
+  "id": "v-ふきのとう",
+  "cat": "veg",
+  "name": "蕗の薹",
+  "yomi": "ふきのとう",
+  "months": [
+   2,
+   3
+  ],
+  "one": "雪解けとともに顔を出す、ほろ苦い春の味",
+  "q": "Petasites japonicus fukinoto"
+ },
+ {
+  "id": "v-なのはな",
+  "cat": "veg",
+  "name": "菜の花(食用)",
+  "yomi": "なのはな",
+  "months": [
+   2,
+   3
+  ],
+  "one": "からし和えやおひたしで春を味わう",
+  "q": "Nanohana vegetable"
+ },
+ {
+  "id": "v-しんたまねぎ",
+  "cat": "veg",
+  "name": "新玉ねぎ",
+  "yomi": "しんたまねぎ",
+  "months": [
+   3,
+   4,
+   5
+  ],
+  "one": "みずみずしく辛みが少ない春の玉ねぎ",
+  "q": "New onion"
+ },
+ {
+  "id": "v-はるきゃべつ",
+  "cat": "veg",
+  "name": "春キャベツ",
+  "yomi": "はるきゃべつ",
+  "months": [
+   3,
+   4,
+   5
+  ],
+  "one": "巻きがゆるく、やわらかい",
+  "q": "Spring cabbage"
+ },
+ {
+  "id": "v-たけのこ",
+  "cat": "veg",
+  "name": "筍",
+  "yomi": "たけのこ",
+  "months": [
+   3,
+   4,
+   5
+  ],
+  "one": "掘りたてをゆでて、若竹煮や筍ご飯に",
+  "q": "Bamboo shoot takenoko"
+ },
+ {
+  "id": "v-あすぱらがす",
+  "cat": "veg",
+  "name": "アスパラガス",
+  "yomi": "あすぱらがす",
+  "months": [
+   4,
+   5,
+   6
+  ],
+  "one": "春から初夏が旬の国産アスパラ",
+  "q": "Green asparagus"
+ },
+ {
+  "id": "v-そらまめ",
+  "cat": "veg",
+  "name": "そら豆",
+  "yomi": "そらまめ",
+  "months": [
+   5,
+   6
+  ],
+  "one": "さやが空を向いて育つことからの名",
+  "q": "Broad beans"
+ },
+ {
+  "id": "v-きゅうり",
+  "cat": "veg",
+  "name": "胡瓜",
+  "yomi": "きゅうり",
+  "months": [
+   6,
+   7,
+   8
+  ],
+  "one": "夏の水分補給にぴったりの夏野菜",
+  "q": "Cucumber"
+ },
+ {
+  "id": "v-とまと",
+  "cat": "veg",
+  "name": "トマト",
+  "yomi": "とまと",
+  "months": [
+   6,
+   7,
+   8
+  ],
+  "one": "真夏の完熟トマト",
+  "q": "Tomatoes"
+ },
+ {
+  "id": "v-なす",
+  "cat": "veg",
+  "name": "茄子",
+  "yomi": "なす",
+  "months": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "one": "「秋茄子は嫁に食わすな」のことわざでも知られる",
+  "q": "Japanese eggplant"
+ },
+ {
+  "id": "v-ごーやー",
+  "cat": "veg",
+  "name": "ゴーヤー",
+  "yomi": "ごーやー",
+  "months": [
+   7,
+   8
+  ],
+  "one": "沖縄の夏野菜。チャンプルーに",
+  "q": "Bitter melon goya"
+ },
+ {
+  "id": "v-えだまめ",
+  "cat": "veg",
+  "name": "枝豆",
+  "yomi": "えだまめ",
+  "months": [
+   7,
+   8
+  ],
+  "one": "ビールのお供の定番",
+  "q": "Edamame"
+ },
+ {
+  "id": "v-とうもろこし",
+  "cat": "veg",
+  "name": "とうもろこし",
+  "yomi": "とうもろこし",
+  "months": [
+   7,
+   8
+  ],
+  "one": "朝どれが一番甘い",
+  "q": "Sweet corn"
+ },
+ {
+  "id": "v-おくら",
+  "cat": "veg",
+  "name": "オクラ",
+  "yomi": "おくら",
+  "months": [
+   7,
+   8,
+   9
+  ],
+  "one": "ねばねばの夏野菜",
+  "q": "Okra"
+ },
+ {
+  "id": "v-かぼちゃ",
+  "cat": "veg",
+  "name": "南瓜",
+  "yomi": "かぼちゃ",
+  "months": [
+   7,
+   8,
+   9,
+   12
+  ],
+  "one": "夏に収穫し、冬至まで保存して食べる",
+  "q": "Kabocha squash"
+ },
+ {
+  "id": "v-さつまいも",
+  "cat": "veg",
+  "name": "薩摩芋",
+  "yomi": "さつまいも",
+  "months": [
+   9,
+   10,
+   11
+  ],
+  "one": "焼き芋の季節。芋焼酎の原料にも",
+  "q": "Sweet potato satsumaimo"
+ },
+ {
+  "id": "v-まつたけ",
+  "cat": "veg",
+  "name": "松茸",
+  "yomi": "まつたけ",
+  "months": [
+   9,
+   10
+  ],
+  "one": "秋の香りの王様",
+  "q": "Matsutake mushroom"
+ },
+ {
+  "id": "v-しいたけ",
+  "cat": "veg",
+  "name": "椎茸",
+  "yomi": "しいたけ",
+  "months": [
+   3,
+   4,
+   9,
+   10,
+   11
+  ],
+  "one": "春と秋が旬。宮崎は乾椎茸の産地",
+  "q": "Shiitake mushroom"
+ },
+ {
+  "id": "v-しんまい",
+  "cat": "veg",
+  "name": "新米",
+  "yomi": "しんまい",
+  "months": [
+   9,
+   10,
+   11
+  ],
+  "one": "その年に収穫した米",
+  "q": "Rice harvest Japan"
+ },
+ {
+  "id": "s-かんぶり",
+  "cat": "fish",
+  "name": "寒鰤",
+  "yomi": "かんぶり",
+  "months": [
+   12,
+   1,
+   2
+  ],
+  "one": "冬に脂がのるブリ。出世魚",
+  "q": "Japanese amberjack buri"
+ },
+ {
+  "id": "s-たら",
+  "cat": "fish",
+  "name": "鱈",
+  "yomi": "たら",
+  "months": [
+   12,
+   1,
+   2
+  ],
+  "one": "雪のように白い身から「鱈」の字。鍋の主役",
+  "q": "Pacific cod tara"
+ },
+ {
+  "id": "s-かき",
+  "cat": "fish",
+  "name": "牡蠣",
+  "yomi": "かき",
+  "months": [
+   11,
+   12,
+   1,
+   2,
+   3
+  ],
+  "one": "「海のミルク」。鍋やフライに",
+  "q": "Oysters Japan"
+ },
+ {
+  "id": "s-ふぐ",
+  "cat": "fish",
+  "name": "河豚",
+  "yomi": "ふぐ",
+  "months": [
+   11,
+   12,
+   1,
+   2
+  ],
+  "one": "冬の高級魚。下関が名高い",
+  "q": "Fugu"
+ },
+ {
+  "id": "s-あんこう",
+  "cat": "fish",
+  "name": "鮟鱇",
+  "yomi": "あんこう",
+  "months": [
+   12,
+   1,
+   2
+  ],
+  "one": "「西のふぐ、東のあんこう」。あん肝が絶品",
+  "q": "Anglerfish ankou"
+ },
+ {
+  "id": "s-ずわいがに",
+  "cat": "fish",
+  "name": "ずわい蟹",
+  "yomi": "ずわいがに",
+  "months": [
+   11,
+   12,
+   1,
+   2,
+   3
+  ],
+  "one": "冬の日本海の味覚。地域で越前がに・松葉がになど名が変わる",
+  "q": "Snow crab"
+ },
+ {
+  "id": "s-さわら",
+  "cat": "fish",
+  "name": "鰆",
+  "yomi": "さわら",
+  "months": [
+   3,
+   4,
+   12,
+   1,
+   2
+  ],
+  "one": "「魚へんに春」。関西では春、関東では冬が旬とされる",
+  "q": "Spanish mackerel sawara"
+ },
+ {
+  "id": "s-さけ",
+  "cat": "fish",
+  "name": "鮭",
+  "yomi": "さけ",
+  "months": [
+   9,
+   10,
+   11
+  ],
+  "one": "秋に生まれた川に帰る。新巻鮭は歳暮の品",
+  "q": "Chum salmon"
+ },
+ {
+  "id": "s-きんめだい",
+  "cat": "fish",
+  "name": "金目鯛",
+  "yomi": "きんめだい",
+  "months": [
+   12,
+   1,
+   2
+  ],
+  "one": "冬に脂がのる赤い魚。煮付けに",
+  "q": "Splendid alfonsino kinmedai"
+ },
+ {
+  "id": "s-いせえび",
+  "cat": "fish",
+  "name": "伊勢海老",
+  "yomi": "いせえび",
+  "months": [
+   10,
+   11,
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
+  "one": "祝いの席の海老。宮崎の日南でも獲れる",
+  "q": "Japanese spiny lobster"
+ },
+ {
+  "id": "s-はまぐり",
+  "cat": "fish",
+  "name": "蛤",
+  "yomi": "はまぐり",
+  "months": [
+   2,
+   3,
+   4
+  ],
+  "one": "桃の節句の吸い物に。対の貝殻しか合わない",
+  "q": "Hard clam hamaguri"
+ },
+ {
+  "id": "s-あさり",
+  "cat": "fish",
+  "name": "浅蜊",
+  "yomi": "あさり",
+  "months": [
+   3,
+   4,
+   5
+  ],
+  "one": "潮干狩りの季節",
+  "q": "Manila clam asari"
+ },
+ {
+  "id": "s-はつがつお",
+  "cat": "fish",
+  "name": "初鰹",
+  "yomi": "はつがつお",
+  "months": [
+   4,
+   5
+  ],
+  "one": "春に北上する鰹。江戸っ子が競って求めた",
+  "q": "Skipjack tuna katsuo tataki"
+ },
+ {
+  "id": "s-しらうお",
+  "cat": "fish",
+  "name": "白魚",
+  "yomi": "しらうお",
+  "months": [
+   2,
+   3,
+   4
+  ],
+  "one": "透き通った春の小魚",
+  "q": "Salangichthys microdon"
+ },
+ {
+  "id": "s-ほたるいか",
+  "cat": "fish",
+  "name": "蛍烏賊",
+  "yomi": "ほたるいか",
+  "months": [
+   3,
+   4,
+   5
+  ],
+  "one": "富山湾で青く光る春の味",
+  "q": "Firefly squid"
+ },
+ {
+  "id": "s-あゆ",
+  "cat": "fish",
+  "name": "鮎",
+  "yomi": "あゆ",
+  "months": [
+   6,
+   7,
+   8
+  ],
+  "one": "清流の女王。塩焼きに",
+  "q": "Ayu sweetfish"
+ },
+ {
+  "id": "s-うなぎ",
+  "cat": "fish",
+  "name": "鰻",
+  "yomi": "うなぎ",
+  "months": [
+   7,
+   8
+  ],
+  "one": "土用の丑の日に食べる習わし",
+  "q": "Grilled eel unagi"
+ },
+ {
+  "id": "s-はも",
+  "cat": "fish",
+  "name": "鱧",
+  "yomi": "はも",
+  "months": [
+   6,
+   7
+  ],
+  "one": "京都の祇園祭、大阪の天神祭の頃の味",
+  "q": "Pike conger hamo"
+ },
+ {
+  "id": "s-いわがき",
+  "cat": "fish",
+  "name": "岩牡蠣",
+  "yomi": "いわがき",
+  "months": [
+   6,
+   7,
+   8
+  ],
+  "one": "夏が旬の大ぶりの牡蠣",
+  "q": "Rock oyster iwagaki"
+ },
+ {
+  "id": "s-さんま",
+  "cat": "fish",
+  "name": "秋刀魚",
+  "yomi": "さんま",
+  "months": [
+   9,
+   10
+  ],
+  "one": "秋の味覚の代表。塩焼きに大根おろし",
+  "q": "Pacific saury sanma"
+ },
+ {
+  "id": "s-もどりがつお",
+  "cat": "fish",
+  "name": "戻り鰹",
+  "yomi": "もどりがつお",
+  "months": [
+   9,
+   10
+  ],
+  "one": "秋に南へ下る、脂ののった鰹",
+  "q": "Katsuo bonito sashimi"
+ },
+ {
+  "id": "s-さば",
+  "cat": "fish",
+  "name": "鯖",
+  "yomi": "さば",
+  "months": [
+   10,
+   11,
+   12
+  ],
+  "one": "秋から冬に脂がのる。しめ鯖に",
+  "q": "Mackerel saba"
+ },
+ {
+  "id": "s-いわし",
+  "cat": "fish",
+  "name": "鰯",
+  "yomi": "いわし",
+  "months": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "one": "節分の柊鰯にも使われる身近な魚",
+  "q": "Japanese sardine"
+ },
+ {
+  "id": "k-いちご",
+  "cat": "fruit",
+  "name": "苺",
+  "yomi": "いちご",
+  "months": [
+   12,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "one": "ハウス栽培で冬から春に出回る",
+  "q": "Strawberries Japan"
+ },
+ {
+  "id": "k-みかん",
+  "cat": "fruit",
+  "name": "蜜柑",
+  "yomi": "みかん",
+  "months": [
+   11,
+   12,
+   1
+  ],
+  "one": "こたつで食べる冬の定番",
+  "q": "Mandarin orange mikan"
+ },
+ {
+  "id": "k-ゆず",
+  "cat": "fruit",
+  "name": "柚子",
+  "yomi": "ゆず",
+  "months": [
+   11,
+   12
+  ],
+  "one": "冬至のゆず湯。ゆず胡椒は九州生まれ",
+  "q": "Yuzu fruit"
+ },
+ {
+  "id": "k-きんかん",
+  "cat": "fruit",
+  "name": "金柑",
+  "yomi": "きんかん",
+  "months": [
+   1,
+   2,
+   3
+  ],
+  "one": "皮ごと食べる小さな柑橘。宮崎の完熟きんかんが知られる",
+  "q": "Kumquat"
+ },
+ {
+  "id": "k-ひゅうがなつ",
+  "cat": "fruit",
+  "name": "日向夏",
+  "yomi": "ひゅうがなつ",
+  "months": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "one": "宮崎生まれの柑橘。白い綿ごと食べる",
+  "q": "Hyuganatsu citrus"
+ },
+ {
+  "id": "k-いよかん",
+  "cat": "fruit",
+  "name": "伊予柑",
+  "yomi": "いよかん",
+  "months": [
+   1,
+   2,
+   3
+  ],
+  "one": "愛媛を代表する冬の柑橘",
+  "q": "Iyokan citrus"
+ },
+ {
+  "id": "k-でこぽん",
+  "cat": "fruit",
+  "name": "デコポン",
+  "yomi": "でこぽん",
+  "months": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "one": "頭がでこっと出た甘い柑橘",
+  "q": "Dekopon citrus"
+ },
+ {
+  "id": "k-びわ",
+  "cat": "fruit",
+  "name": "枇杷",
+  "yomi": "びわ",
+  "months": [
+   5,
+   6
+  ],
+  "one": "初夏のやわらかな果物。長崎・千葉が産地",
+  "q": "Loquat fruit"
+ },
+ {
+  "id": "k-さくらんぼ",
+  "cat": "fruit",
+  "name": "さくらんぼ",
+  "yomi": "さくらんぼ",
+  "months": [
+   6,
+   7
+  ],
+  "one": "山形が日本一の産地",
+  "q": "Cherries sakuranbo"
+ },
+ {
+  "id": "k-うめのみ",
+  "cat": "fruit",
+  "name": "梅の実",
+  "yomi": "うめのみ",
+  "months": [
+   6
+  ],
+  "one": "梅酒や梅干しを仕込む季節",
+  "q": "Green ume plums"
+ },
+ {
+  "id": "k-まんごー",
+  "cat": "fruit",
+  "name": "マンゴー",
+  "yomi": "まんごー",
+  "months": [
+   6,
+   7,
+   8
+  ],
+  "one": "宮崎や沖縄の完熟マンゴー",
+  "q": "Mango Miyazaki"
+ },
+ {
+  "id": "k-もも",
+  "cat": "fruit",
+  "name": "桃",
+  "yomi": "もも",
+  "months": [
+   7,
+   8
+  ],
+  "one": "夏の果物の女王。岡山・山梨・福島が産地",
+  "q": "Peaches momo"
+ },
+ {
+  "id": "k-すいか",
+  "cat": "fruit",
+  "name": "西瓜",
+  "yomi": "すいか",
+  "months": [
+   7,
+   8
+  ],
+  "one": "夏の定番。スイカ割りも楽しい",
+  "q": "Watermelon"
+ },
+ {
+  "id": "k-なし",
+  "cat": "fruit",
+  "name": "梨",
+  "yomi": "なし",
+  "months": [
+   8,
+   9,
+   10
+  ],
+  "one": "シャリっとした食感の秋の果物",
+  "q": "Nashi pear"
+ },
+ {
+  "id": "k-ぶどう",
+  "cat": "fruit",
+  "name": "葡萄",
+  "yomi": "ぶどう",
+  "months": [
+   8,
+   9,
+   10
+  ],
+  "one": "山梨・長野が産地。ワインの原料にも",
+  "q": "Grapes Japan"
+ },
+ {
+  "id": "k-いちじく",
+  "cat": "fruit",
+  "name": "無花果",
+  "yomi": "いちじく",
+  "months": [
+   8,
+   9,
+   10
+  ],
+  "one": "花を内に抱えた不思議な果物",
+  "q": "Fig fruit"
+ },
+ {
+  "id": "k-くり",
+  "cat": "fruit",
+  "name": "栗",
+  "yomi": "くり",
+  "months": [
+   9,
+   10
+  ],
+  "one": "栗ご飯や栗きんとんに",
+  "q": "Chestnuts kuri"
+ },
+ {
+  "id": "k-かき",
+  "cat": "fruit",
+  "name": "柿",
+  "yomi": "かき",
+  "months": [
+   10,
+   11
+  ],
+  "one": "「柿が赤くなると医者が青くなる」ということわざも",
+  "q": "Persimmon kaki"
+ },
+ {
+  "id": "k-りんご",
+  "cat": "fruit",
+  "name": "林檎",
+  "yomi": "りんご",
+  "months": [
+   9,
+   10,
+   11,
+   12,
+   1
+  ],
+  "one": "青森・長野が産地。冬は蜜入りも",
+  "q": "Apples Aomori"
+ }
+]

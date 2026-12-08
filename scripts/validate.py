@@ -96,6 +96,34 @@ for d in load("drinks.json") or []:
         err(f"drinks.json {d.get('name')}: type か months が不正")
 if len(load("months.json") or []) != 12:
     err("months.json: 12か月分が必要")
+sea = load("seasonal.json") or []
+sids = set()
+for x in sea:
+    if x.get("id") in sids:
+        err(f"seasonal.json: id が重複 {x.get('id')}")
+    sids.add(x.get("id"))
+    if x.get("cat") not in ("flower", "tree", "veg", "fish", "fruit"):
+        err(f"seasonal.json {x.get('id')}: cat は flower/tree/veg/fish/fruit")
+    for f in ("name", "yomi", "one", "q"):
+        if not x.get(f):
+            err(f"seasonal.json {x.get('id')}: {f} がありません")
+    if not x.get("months") or not all(1 <= m <= 12 for m in x["months"]):
+        err(f"seasonal.json {x.get('id')}: months は1〜12")
+    if x.get("cat") == "flower" and not x.get("hanakotoba"):
+        err(f"seasonal.json {x.get('id')}: 花には hanakotoba が必要")
+for m in range(1, 13):
+    for c in ("flower", "veg", "fish", "fruit"):
+        if not any(x.get("cat") == c and m in x.get("months", []) for x in sea):
+            err(f"seasonal.json: {m}月の {c} が1件もありません")
+dl = load("daily.json") or {}
+SEAS = ("春", "夏", "秋", "冬", "新年")
+for k, f in (("kigo", ("season", "name", "yomi", "one")), ("ku", ("season", "text", "author")), ("iro", ("season", "name", "yomi", "hex", "one"))):
+    for x in dl.get(k, []):
+        if any(not x.get(y) for y in f) or x.get("season") not in SEAS:
+            err(f"daily.json {k}: 項目か季節が不正 {x}")
+for x in dl.get("iro", []):
+    if not re.match(r"#[0-9a-fA-F]{6}$", x.get("hex", "")):
+        err(f"daily.json iro {x.get('name')}: hex は #rrggbb")
 st = load("status.json") or {}
 if not st.get("updated"):
     err("status.json: updated がありません")
@@ -104,4 +132,4 @@ if errors:
     print("NG:\n" + "\n".join(errors[:60]))
     sys.exit(1)
 detail = sum(1 for k in kou if k.get("food"))
-print(f"OK: 七十二候 {len(kou)}(詳しい中身 {detail}候)、歴史 {sum(len(v) for v in days.get('history', {}).values())}件、場所 {len(ids)}件")
+print(f"OK: 七十二候 {len(kou)}(詳しい中身 {detail}候)、旬と見頃 {len(sea)}件、歴史 {sum(len(v) for v in days.get('history', {}).values())}件、場所 {len(ids)}件")
