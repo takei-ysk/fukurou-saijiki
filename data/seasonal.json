@@ -1718,5 +1718,138 @@
   ],
   "one": "青森・長野が産地。冬は蜜入りも",
   "q": "Apples Aomori"
+ },
+ {
+  "id": "f-すのーどろっぷ",
+  "cat": "flower",
+  "name": "スノードロップ",
+  "yomi": "すのーどろっぷ",
+  "months": [
+   2,
+   3
+  ],
+  "one": "和名は待雪草。うつむいて咲く白い花",
+  "q": "Galanthus nivalis",
+  "hanakotoba": [
+   "希望",
+   "慰め"
+  ]
+ },
+ {
+  "id": "f-まんさく",
+  "cat": "flower",
+  "name": "満作",
+  "yomi": "まんさく",
+  "months": [
+   2,
+   3
+  ],
+  "one": "リボンのような黄色い花。春に「まず咲く」",
+  "q": "Hamamelis japonica",
+  "hanakotoba": [
+   "ひらめき",
+   "霊感"
+  ]
+ },
+ {
+  "id": "t-ねこやなぎ",
+  "cat": "tree",
+  "name": "猫柳",
+  "yomi": "ねこやなぎ",
+  "months": [
+   2,
+   3
+  ],
+  "one": "川辺で銀色のふわふわの花穂をつける",
+  "q": "Salix gracilistyla"
+ },
+ {
+  "id": "v-みずな",
+  "cat": "veg",
+  "name": "水菜",
+  "yomi": "みずな",
+  "months": [
+   12,
+   1,
+   2
+  ],
+  "one": "京都生まれの葉もの。はりはり鍋やサラダに",
+  "q": "Mizuna Brassica rapa nipposinica"
+ },
+ {
+  "id": "v-ゆりね",
+  "cat": "veg",
+  "name": "百合根",
+  "yomi": "ゆりね",
+  "months": [
+   11,
+   12,
+   1
+  ],
+  "one": "ほくほくした甘み。茶碗蒸しやおせちに。北海道が主産地",
+  "q": "Lily bulb yurine"
+ },
+ {
+  "id": "s-わかさぎ",
+  "cat": "fish",
+  "name": "公魚",
+  "yomi": "わかさぎ",
+  "months": [
+   1,
+   2,
+   3
+  ],
+  "one": "凍った湖での穴釣りが冬の風物詩。天ぷらに",
+  "q": "Hypomesus nipponensis"
+ },
+ {
+  "id": "s-しろうお",
+  "cat": "fish",
+  "name": "素魚",
+  "yomi": "しろうお",
+  "months": [
+   2,
+   3,
+   4
+  ],
+  "one": "福岡・室見川の簗漁が有名。踊り食いや卵とじに",
+  "q": "Leucopsarion petersii"
+ },
+ {
+  "id": "s-ひらめ",
+  "cat": "fish",
+  "name": "寒鮃",
+  "yomi": "かんびらめ",
+  "months": [
+   12,
+   1,
+   2
+  ],
+  "one": "冬に身が締まる。縁側の脂も格別",
+  "q": "Paralichthys olivaceus"
+ },
+ {
+  "id": "k-ぽんかん",
+  "cat": "fruit",
+  "name": "椪柑",
+  "yomi": "ぽんかん",
+  "months": [
+   1,
+   2
+  ],
+  "one": "香りが強く甘い。鹿児島・愛媛などが産地",
+  "q": "Ponkan mandarin Citrus reticulata"
+ },
+ {
+  "id": "k-たんかん",
+  "cat": "fruit",
+  "name": "たんかん",
+  "yomi": "たんかん",
+  "months": [
+   2,
+   3
+  ],
+  "one": "奄美・屋久島など鹿児島の南の島の名産。果汁たっぷり",
+  "q": "Tankan citrus Kagoshima"
  }
 ]
